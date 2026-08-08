@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TEACH | Page Editor - Student 2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================
+   PAGE EDITOR
+========================================== */
+
+        header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 9999;
+
+            background: #18262b;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+
+        }
+
+        .site-header-inner {
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            height: 82px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 35px;
+
+        }
+
+        .site-logo img {
+
+            height: 46px;
+
+            transition: .3s;
+
+        }
+
+        .site-logo img:hover {
+
+            transform: scale(1.05);
+
+        }
+
+
+
+        /* ==========================================================
+   NAVIGATION
+========================================================== */
+
+        .main-nav ul {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+
+        }
+
+        .main-nav li {
+
+            list-style: none;
+
+        }
+
+        .main-nav a {
+
+            color: white;
+
+            font-weight: 600;
+
+            font-size: 1rem;
+
+            padding: 13px 18px;
+
+            border-radius: 12px;
+
+            transition: .3s;
+
+        }
+
+        .main-nav a:hover {
+
+            background: rgba(255, 255, 255, .08);
+
+        }
+
+        .main-nav a.active {
+
+            background: #d81f32;
+
+            color: white;
+
+        }
+
+        .editor-hero {
+
+            background:
+                linear-gradient(135deg, #18262b, #253a42);
+
+            height: 320px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            border-radius: 0 0 22px 22px;
+
+            margin-bottom: 55px;
+
+            padding: 20px;
+
+        }
+
+        .editor-hero h1 {
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 3rem;
+
+            color: white;
+
+            margin-bottom: 15px;
+
+        }
+
+        .editor-hero p {
+
+            color: #f2f2f2;
+
+            max-width: 650px;
+
+            font-size: 1.1rem;
+
+        }
+
+
+
+        /* ==========================================
+   MAIN
+========================================== */
+
+        main {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 40px 20px 80px;
+
+        }
+
+
+
+        /* ==========================================
+   CARD
+========================================== */
+
+        .editor-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            margin-bottom: 45px;
+
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, .08);
+
+        }
+
+        .editor-card h2 {
+
+            font-family: 'Poppins', sans-serif;
+
+            color: #18262b;
+
+            margin-bottom: 25px;
+
+            position: relative;
+
+        }
+
+        .editor-card h2::after {
+
+            content: "";
+
+            display: block;
+
+            width: 70px;
+
+            height: 4px;
+
+            background: #d81f32;
+
+            margin-top: 10px;
+
+            border-radius: 20px;
+
+        }
+
+
+
+        /* ==========================================
+   STUDENT INFO
+========================================== */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+
+        }
+
+        .info-item {
+
+            background: #f7f9fb;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+        }
+
+        .info-item h3 {
+
+            color: #d81f32;
+
+            margin-bottom: 10px;
+
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        .info-item p {
+
+            color: #555;
+
+        }
+
+
+
+        /* ==========================================
+   PAGE CARDS
+========================================== */
+
+        .page-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 30px;
+
+        }
+
+        .page-box {
+
+            background: #f8fafc;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            transition: .35s;
+
+            border-top: 5px solid #d81f32;
+
+        }
+
+        .page-box:hover {
+
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, .12);
+
+        }
+
+        .page-box h3 {
+
+            font-family: 'Poppins', sans-serif;
+
+            color: #18262b;
+
+            margin-bottom: 15px;
+
+        }
+
+        .page-box p {
+
+            color: #555;
+
+            line-height: 1.8;
+
+        }
+
+
+
+        /* ==========================================
+   TEXT
+========================================== */
+
+        .editor-card p {
+
+            color: #555;
+
+            line-height: 1.9;
+
+            text-align: justify;
+
+        }
+
+        .editor-card ul {
+
+            padding-left: 25px;
+
+        }
+
+        .editor-card li {
+
+            margin: 12px 0;
+
+            color: #555;
+
+        }
+
+
+
+        /* ==========================================
+   RESPONSIVE
+========================================== */
+
+        @media(max-width:768px) {
+
+            .editor-hero {
+
+                height: 250px;
+
+            }
+
+            .editor-hero h1 {
+
+                font-size: 2.2rem;
+
+            }
+
+            .editor-card {
+
+                padding: 25px;
+
+            }
+
+        }
+
+        footer {
+
+            margin-top: 80px;
+
+            background: #18262b;
+
+            color: white;
+
+        }
+
+        .footer-inner {
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            padding: 60px 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1.5fr;
+
+            gap: 60px;
+
+        }
+
+        .footer-inner h4 {
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 1.3rem;
+
+            margin-bottom: 20px;
+
+            color: white;
+
+        }
+
+        .footer-inner p {
+
+            color: #cfd8dc;
+
+            line-height: 1.9;
+
+        }
+
+        .footer-inner ul {
+
+            padding: 0;
+
+        }
+
+        .footer-inner li {
+
+            list-style: none;
+
+            margin-bottom: 14px;
+
+        }
+
+        .footer-inner a {
+
+            color: #d9e1e5;
+
+            transition: .3s;
+
+        }
+
+        .footer-inner a:hover {
+
+            color: white;
+
+            padding-left: 8px;
+
+        }
+
+        .footer-bottom {
+
+            text-align: center;
+
+            padding: 22px;
+
+            border-top: 1px solid rgba(255, 255, 255, .08);
+
+            color: #bcc6ca;
+
+            font-size: .95rem;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="site-header-inner">
+
+            <a href="home.html" class="site-logo">
+                <img src="images/logo.jpg.jpeg" alt="TEACH Logo">
+            </a>
+
+            <nav class="main-nav">
+
+                <ul>
+
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="ais.html">Action Impact Simulator</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="sitemap.html">Sitemap</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+
+        <!-- Hero -->
+
+        <section class="editor-hero">
+
+            <h1>Page Editor</h1>
+
+            <p>
+                Student 2 – Splash Screen, Action Impact Simulator and Content Page
+            </p>
+
+        </section>
+
+
+
+        <!-- Student Information -->
+
+        <section class="editor-card">
+
+            <h2>Student Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <h3>Name</h3>
+
+                    <p>Fauzul Ameen Mohammed Aakif</p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <h3>Role</h3>
+
+                    <p>Student 2</p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <h3>Pages Developed</h3>
+
+                    <p>
+                        Splash Screen,
+                        Action Impact Simulator,
+                        Content Page
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Pages Developed -->
+
+        <section class="editor-card">
+
+            <h2>Pages Developed</h2>
+
+            <div class="page-grid">
+
+                <article class="page-box">
+
+                    <h3>Splash Screen</h3>
+
+                    <p>
+                        Designed and developed the Splash Screen introducing the
+                        TEACH website and Sustainable Development Goal 4. The page
+                        includes a loading animation, countdown timer, automatic
+                        redirection to the Home page and a Skip Intro button for
+                        improved user experience.
+                    </p>
+
+                    <a href="splash.html">
+                        View Splash Screen →
+                    </a>
+
+                </article>
+
+
+
+                <article class="page-box">
+
+                    <h3>Action Impact Simulator</h3>
+
+                    <p>
+                        Developed an interactive simulator allowing users to select
+                        educational actions and instantly calculate their total
+                        impact points. JavaScript was used to update the selected
+                        actions, total score and impact level dynamically while
+                        providing an engaging user experience.
+                    </p>
+
+                    <a href="ais.html">
+                        View Action Impact Simulator →
+                    </a>
+
+                </article>
+
+
+
+                <article class="page-box">
+
+                    <h3>Content Page</h3>
+
+                    <p>
+                        Created a detailed content page explaining how students can
+                        contribute towards Quality Education through effective study
+                        habits, collaboration, responsible use of technology and
+                        constructive feedback. The page was designed using modern
+                        layouts, responsive design and attractive visual elements.
+                    </p>
+
+                    <a href="content_ST2.html">
+                        View Content Page →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Technical Description -->
+
+        <section class="editor-card">
+
+            <h2>Technical Description</h2>
+
+            <h3>HTML</h3>
+
+            <p>
+                Semantic HTML5 elements such as header, main, section, article,
+                navigation and footer were used to create a well-structured and
+                accessible website. Appropriate headings, paragraphs, images and
+                alternative text were included to improve readability and
+                accessibility.
+            </p>
+
+            <h3>CSS</h3>
+
+            <p>
+                CSS was used to create responsive layouts using Flexbox and Grid.
+                Modern design elements including hover effects, shadows, rounded
+                corners, gradients, transitions and responsive media queries were
+                implemented to provide a consistent user experience across
+                different screen sizes.
+            </p>
+
+            <h3>JavaScript</h3>
+
+            <p>
+                JavaScript was implemented in the Action Impact Simulator to detect
+                user interaction, calculate impact points, update the summary
+                dynamically, determine the impact level and reset selections using
+                DOM manipulation and event listeners.
+            </p>
+
+        </section>
+
+
+
+        <!-- Challenges -->
+
+        <section class="editor-card">
+
+            <h2>Challenges and Solutions</h2>
+
+            <div class="page-grid">
+
+                <article class="page-box">
+
+                    <h3>Responsive Design</h3>
+
+                    <p>
+                        Designing layouts that worked correctly on different screen
+                        sizes was challenging. This was solved using Flexbox, CSS
+                        Grid and media queries to ensure responsive behaviour.
+                    </p>
+
+                </article>
+
+
+
+                <article class="page-box">
+
+                    <h3>JavaScript Logic</h3>
+
+                    <p>
+                        Implementing the Action Impact Simulator required tracking
+                        selected cards, calculating impact points and updating the
+                        summary dynamically. Event listeners and DOM manipulation
+                        were used to achieve this functionality.
+                    </p>
+
+                </article>
+
+
+
+                <article class="page-box">
+
+                    <h3>Consistent Design</h3>
+
+                    <p>
+                        Maintaining a consistent visual style across the Splash
+                        Screen, Action Impact Simulator and Content Page was
+                        achieved by using the same typography, colour palette,
+                        spacing and overall design language.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Group Meetings and Contribution Log -->
+
+        <section class="editor-card">
+
+            <h2>Group Meetings and Contribution Log</h2>
+
+            <p>
+                The team communicated primarily through group chat and met
+                periodically between 5 June 2026 and 30 June 2026 to divide up
+                pages, agree on file naming, and review progress before merging
+                everyone's work into the final site.
+            </p>
+
+            <table class="log-table">
+
+                <tr>
+                    <th>Date</th>
+                    <th>Attendees</th>
+                    <th>Discussion / Decisions</th>
+                    <th>Actions Assigned</th>
+                </tr>
+
+                <tr>
+                    <td>5 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Kick-off meeting. Agreed the project theme (SDG 4: Quality
+                        Education), team name (TEACH), and split of pages: Najayee
+                        — template, Home, Gallery; Aakif — Splash, Action Impact
+                        Simulator, Content Page; Ashri — Feedback, Team; Nivedith —
+                        Profile, Sitemap.</td>
+                    <td>Najayee to build shared template and stylesheet first so
+                        everyone else could build on top of it.</td>
+                </tr>
+
+                <tr>
+                    <td>12 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Reviewed the shared template and stylesheet. Agreed on
+                        file naming conventions (content_STx.html, pageEditor_STx.html,
+                        validation_STx.html) and image folder structure.</td>
+                    <td>Everyone to begin building their assigned pages using the
+                        shared template.</td>
+                </tr>
+
+                <tr>
+                    <td>19 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Progress check-in. Reviewed early drafts of each page and
+                        flagged inconsistent image naming and a few broken nav
+                        links between pages.</td>
+                    <td>Each student to fix their own broken links; Najayee to
+                        re-check the merged site once fixes were in.</td>
+                </tr>
+
+                <tr>
+                    <td>26 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Final content review. Agreed on remaining gaps (validation
+                        pages and page editors) and confirmed everyone would run
+                        their pages through the W3C validator.</td>
+                    <td>Each student to complete their own validation and page
+                        editor pages before submission.</td>
+                </tr>
+
+                <tr>
+                    <td>30 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Final merge and submission check. Confirmed all pages,
+                        images and links resolved correctly across the combined
+                        site.</td>
+                    <td>Najayee to package and submit the final zip.</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- References -->
+
+        <section class="editor-card">
+
+            <h2>References</h2>
+
+            <ul>
+
+                <li>Google Fonts – https://fonts.google.com/</li>
+
+                <li>MDN Web Docs – https://developer.mozilla.org/</li>
+
+                <li>W3Schools – https://www.w3schools.com/</li>
+
+                <li>Pexels – https://www.pexels.com/</li>
+
+            </ul>
+
+        </section>
+
+
+    </main>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div>
+
+                <h3>TEACH</h>
+
+                <p>
+                    An SDG 4 (Quality Education) awareness project created for the
+                    Web Design and Development coursework.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>Your Page</h4>
+
+                <ul>
+                    <li><a href="validation_ST2.html">Validation</a></li>
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h4>Team</h4>
+
+                <ul>
+                    <li>Student 1 — Template, Home, Gallery</li>
+                    <li>Student 2 — Splash Screen, AIS, Content Page</li>
+                    <li>Student 3 — Feedback, Team</li>
+                    <li>Student 4 — Profile, Sitemap</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 TEACH Project — Web Design &amp; Development Coursework
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

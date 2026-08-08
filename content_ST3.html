@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEACH | Community Programmes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ============================================================
+       PAGE-SPECIFIC EMBEDDED CSS (Content Page — Student 3 only).
+       Same pattern as content_ST1.html so all content pages feel
+       consistent, but scoped to this page's own elements.
+       ============================================================ -->
+  <style>
+    /* 1. In-page section navigation list */
+    .content-nav {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-neutral-mid);
+      border-radius: var(--radius);
+      padding: 1rem 1.3rem;
+      margin-bottom: 2rem;
+    }
+    .content-nav h2 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--color-secondary); }
+    .content-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .content-nav a {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      background-color: var(--color-neutral-light);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .content-nav a:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+    /* 2. Section spacing + top border accent */
+    .content-section {
+      padding: 1.6rem 0;
+      border-top: 1px solid var(--color-neutral-mid);
+      scroll-margin-top: 90px;
+    }
+    .content-section:first-of-type { border-top: none; }
+
+    /* 3. Two-column text + image layout on wider screens */
+    .content-flex {
+      display: flex;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .content-flex > .content-text { flex: 1 1 300px; }
+    .content-flex > img { 
+      flex: 1 1 260px; 
+      max-width: 340px;
+      width: 340px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+
+    /* 4. Reverse image/text order on alternating sections */
+    .content-flex.reverse { flex-direction: row-reverse; }
+
+    /* 5. Highlight box for the programme checklist */
+    .checklist-box {
+      background-color: var(--color-neutral-light);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      margin-top: 1rem;
+    }
+    .checklist-box li { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <a id="top"></a>
+
+  <header>
+    <div class="site-header-inner">
+      <a href="home.html" class="site-logo">
+        <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="ais.html">Action Impact Simulator</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Community Programmes for Quality Education</h1>
+      <p>How small, organised community efforts add up to real progress on SDG 4 — and how you can plug into one.</p>
+    </div>
+
+    <!-- ============================================================
+         INTERNAL NAVIGATION MENU
+         ============================================================ -->
+    <nav class="content-nav" aria-label="Page sections">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#tutoring-programmes">Tutoring Programmes</a></li>
+        <li><a href="#resource-sharing">Resource-Sharing Programmes</a></li>
+        <li><a href="#digital-programmes">Digital Access Programmes</a></li>
+        <li><a href="#mentorship-programmes">Mentorship Programmes</a></li>
+        <li><a href="#running-one">Running Your Own</a></li>
+        <li><a href="#get-involved">Get Involved This Week</a></li>
+      </ul>
+    </nav>
+
+    <!-- ============================================================
+         SECTION: Introduction
+         ============================================================ -->
+    <section id="introduction" class="content-section">
+      <h2>Why Community Programmes Matter</h2>
+      <p>Individual good intentions rarely scale on their own. A single student explaining one topic to a classmate helps that classmate — but a structured peer tutoring circle helps dozens of students, term after term, because someone took the time to organise it.</p>
+      <p>This page looks at the kinds of community-led education programmes that already exist in student communities, what makes them work, and how you can join — or start — one without needing funding or formal permission.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Tutoring Programmes
+         ============================================================ -->
+    <section id="tutoring-programmes" class="content-section">
+      <h2>Tutoring Programmes</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>Peer tutoring circles are one of the easiest community programmes to run because they don't need a venue, budget, or qualification — just a regular time slot and a small group willing to show up.</p>
+          <p>The most durable ones rotate who "teaches" each week, which keeps the group balanced rather than relying on one person's free time indefinitely.</p>
+        </div>
+        <img class="styled-img" src="images/programme-tutoring.jpg" alt="A volunteer tutor helping a student work through a worksheet">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Resource Sharing
+         ============================================================ -->
+    <section id="resource-sharing" class="content-section">
+      <h2>Resource-Sharing Programmes</h2>
+      <div class="content-flex reverse">
+        <div class="content-text">
+          <p>Shared textbook libraries and equipment shelves work on a simple principle: expensive items that are only used part of the year are wasted sitting in a cupboard, but useful to someone else on the rest of the calendar.</p>
+          <p>Running one well mostly comes down to a simple sign-out system — even a shared spreadsheet is enough to stop items disappearing.</p>
+        </div>
+        <img class="styled-img" src="images/programme-library.jpg" alt="A shelf of donated textbooks organised by subject in a community library">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Digital Access
+         ============================================================ -->
+    <section id="digital-programmes" class="content-section">
+      <h2>Digital Access Programmes</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>Short, recurring digital literacy workshops — an hour a week, run by whichever student happens to be confident with a particular tool — close skills gaps that would otherwise quietly cost students hours of frustration all term.</p>
+          <p>These work best when kept practical: one tool, one task, twenty minutes, rather than a broad "intro to computers" session that tries to cover too much at once.</p>
+        </div>
+        <img class="styled-img" src="images/programme-digital.jpg" alt="Students learning basic computer skills together at laptops">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Mentorship
+         ============================================================ -->
+    <section id="mentorship-programmes" class="content-section">
+      <h2>Mentorship Programmes</h2>
+      <div class="content-flex reverse">
+        <div class="content-text">
+          <p>Mentorship pairs one student who has already navigated a challenge with another student currently facing it. Unlike a one-off tutoring session, mentoring is ongoing — a regular hour a week, over a full term, focused as much on confidence and direction as on any single topic.</p>
+          <p>The strongest pairings aren't matched on subject expertise alone; shared experience of a similar struggle often matters more than shared grades.</p>
+        </div>
+        <img class="styled-img" src="images/programme-mentoring.jpg" alt="An older student mentoring a younger student with schoolwork">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Running Your Own
+         ============================================================ -->
+    <section id="running-one" class="content-section">
+      <h2>What It Takes to Run One</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>Every programme described above started the same way: one person noticed a gap and asked a small group of people if they'd be interested. None of them needed a committee, a budget, or approval from a department.</p>
+          <p>What they did need was consistency — a fixed weekly time is worth more to a programme's survival than a clever format.</p>
+        </div>
+        <img class="styled-img" src="images/programme-advocacy.jpg" alt="A small group of students planning a new community initiative together">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Get Involved
+         ============================================================ -->
+    <section id="get-involved" class="content-section">
+      <h2>Three Ways to Get Involved This Week</h2>
+      <p>If you'd like to plug into an existing programme or start your own, here's where to begin:</p>
+      <div class="checklist-box">
+        <ul>
+          <li><strong>Join</strong> one programme listed on our <a href="feedback.html">Feedback &amp; Programme Directory</a> page.</li>
+          <li><strong>Ask</strong> in your course group chat whether a tutoring circle or resource shelf already exists.</li>
+          <li><strong>Propose</strong> a fixed weekly time slot to two or three classmates and see who's interested.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <a href="#top" class="go-top" aria-label="Go to top of page">&uarr; Top</a>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>TEACH</h4>
+        <p>An SDG 4 (Quality Education) awareness &amp; action project.</p>
+      </div>
+      <div>
+        <h4>Your Page</h4>
+        <ul>
+          <li><a href="pageEditor_ST3.html">Page Editor</a></li>
+          <li><a href="validation_ST3.html">Validation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Team</h4>
+        <ul>
+          <li>Student 1 — Template, Home, Gallery</li>
+          <li>Student 2 — Splash Screen, AIS</li>
+          <li>Student 3 — Feedback, Team</li>
+          <li>Student 4 — Profile, Sitemap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 TEACH Project — Web Design &amp; Development Coursework (4COSC011W)
+    </div>
+  </footer>
+
+</body>
+</html>

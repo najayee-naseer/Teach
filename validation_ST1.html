@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TEACH | Validation - Student 1</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ===========================
+        HEADER
+        =========================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: #18262b;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+        }
+
+        .site-header-inner {
+            max-width: 1300px;
+            margin: auto;
+            height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+        }
+
+        .site-logo img {
+            height: 46px;
+            transition: .3s;
+        }
+
+        .site-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .main-nav ul {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .main-nav li {
+            list-style: none;
+        }
+
+        .main-nav a {
+            color: #fff;
+            font-weight: 600;
+            padding: 13px 18px;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .main-nav a.active {
+            background: #d81f32;
+        }
+
+        /* ===========================
+        HERO
+        =========================== */
+
+        .validation-hero {
+            background: linear-gradient(135deg, #18262b, #253a42);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .validation-hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .validation-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* ===========================
+        MAIN
+        =========================== */
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 60px 20px 80px;
+        }
+
+        .validation-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .validation-card h2 {
+            font-family: 'Poppins', sans-serif;
+            color: #18262b;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .validation-card h2::after {
+            content: "";
+            width: 70px;
+            height: 4px;
+            background: #d81f32;
+            display: block;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .validation-card p {
+            color: #555;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        /* ===========================
+        VALIDATION IMAGE
+        =========================== */
+
+        .validation-image {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+        }
+
+        .validation-image img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ===========================
+        GRID
+        =========================== */
+
+        .validation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 35px;
+        }
+
+        .validation-box {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 25px;
+            border-top: 5px solid #d81f32;
+            transition: .35s;
+        }
+
+        .validation-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, .10);
+        }
+
+        .validation-box h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #18262b;
+            margin-bottom: 18px;
+        }
+
+        .validation-box p {
+            margin-top: 18px;
+        }
+
+        /* ===========================
+        REFLECTION
+        =========================== */
+
+        .reflection {
+            background: #18262b;
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .reflection h2 {
+            color: white;
+        }
+
+        .reflection h2::after {
+            background: #d81f32;
+        }
+
+        .reflection p {
+            color: #e8e8e8;
+        }
+
+        /* ===========================
+        FOOTER
+        =========================== */
+
+        footer {
+            margin-top: 80px;
+            background: #18262b;
+            color: white;
+        }
+
+        .footer-inner {
+            max-width: 1300px;
+            margin: auto;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        .footer-inner h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .footer-inner p {
+            color: #d6d6d6;
+            line-height: 1.8;
+        }
+
+        .footer-inner ul {
+            padding: 0;
+        }
+
+        .footer-inner li {
+            list-style: none;
+            margin-bottom: 14px;
+        }
+
+        .footer-inner a {
+            color: #d6d6d6;
+            transition: .3s;
+        }
+
+        .footer-inner a:hover {
+            color: white;
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 22px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            color: #c7c7c7;
+        }
+
+        /* ===========================
+        RESPONSIVE
+        =========================== */
+
+        @media(max-width:900px) {
+            .validation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .validation-hero {
+                padding: 70px 20px;
+            }
+
+            .validation-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .validation-card {
+                padding: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="site-header-inner">
+
+            <a href="home.html" class="site-logo">
+
+                <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+
+            </a>
+
+            <nav class="main-nav">
+
+                <ul>
+
+                    <li><a href="home.html">Home</a></li>
+
+                    <li><a href="gallery.html">Gallery</a></li>
+
+                    <li><a href="ais.html">Action Impact Simulator</a></li>
+
+                    <li><a href="feedback.html">Feedback</a></li>
+
+                    <li><a href="team.html">Team</a></li>
+
+                    <li><a href="profile.html">Profile</a></li>
+
+                    <li><a href="sitemap.html">Sitemap</a></li>
+
+                    <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+
+                    <li><a href="validation_ST1.html" class="active">Validation</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="validation-hero">
+
+            <h1>Validation Page</h1>
+
+            <p>
+                Student 1 – Validation evidence for the Home Page, Gallery Page, and
+                Content Page (ST1).
+            </p>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Introduction</h2>
+
+            <p>
+                This page presents the validation evidence for all webpages developed by
+                Student 1. Each page was checked using the W3C HTML Validator to ensure
+                that the source code follows HTML5 standards and contains no structural
+                errors. The screenshots below demonstrate the successful validation
+                results for each page.
+            </p>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Home Page Validation</h2>
+
+            <div class="validation-box">
+
+                <h3>HTML Validation</h3>
+
+                <div class="validation-image">
+
+                    <img src="images/validation/html/home-html-validation.png"
+                        alt="Home Page HTML Validation Result">
+
+                </div>
+
+                <p>
+                    The Home Page was checked using the W3C Markup Validator and passed
+                    with no errors or warnings.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Gallery Page Validation</h2>
+
+            <div class="validation-box">
+
+                <h3>HTML Validation</h3>
+
+                <div class="validation-image">
+
+                    <img src="images/validation/html/gallery-html-validation.png"
+                        alt="Gallery Page HTML Validation Result">
+
+                </div>
+
+                <p>
+                    The Gallery Page was checked using the W3C Markup Validator and passed
+                    with no errors or warnings.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Content Page Validation</h2>
+
+            <div class="validation-box">
+
+                <h3>HTML Validation</h3>
+
+                <div class="validation-image">
+
+                    <img src="images/validation/html/content-st1-html-validation.png"
+                        alt="Content Page ST1 HTML Validation Result">
+
+                </div>
+
+                <p>
+                    The Content Page (ST1) was checked using the W3C Markup Validator and
+                    passed with no errors or warnings.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="validation-card reflection">
+
+            <h2>Reflection</h2>
+
+            <p>
+                Validating each page confirmed that the HTML markup for the Home, Gallery,
+                and Content pages meets current web standards. Any warnings raised during
+                early checks were addressed before final submission, ensuring the pages
+                render consistently and accessibly across browsers.
+            </p>
+
+        </section>
+
+        <footer>
+
+            <div class="footer-inner">
+
+                <div>
+
+                    <h3>TEACH</h3>
+
+                    <p>
+                        A student-led project supporting SDG 4: Quality Education.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Student 1</h3>
+
+                    <p>
+                        Home Page, Gallery Page &amp; Content Page (ST1)
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Pages Validated</h3>
+
+                    <ul>
+
+                        <li>Home Page</li>
+
+                        <li>Gallery Page</li>
+
+                        <li>Content Page (ST1)</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                &copy; 2026 TEACH Project — Student 1 Validation Page
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

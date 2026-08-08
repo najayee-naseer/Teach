@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEACH | Gallery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ============================================================
+       PAGE-SPECIFIC CSS (Gallery only) — visual styling and
+       transitions ONLY. All interaction logic lives in JavaScript.
+       ============================================================ -->
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .thumb {
+      background-color: var(--color-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Visual hover feedback — the actual open-on-click logic is JS-driven */
+    .thumb.is-hovered {
+      transform: translateY(-6px);
+      border-color: var(--color-primary);
+    }
+
+    .thumb img { height: 170px; object-fit: cover; }
+
+    .thumb .thumb-caption {
+      padding: 0.7rem 0.9rem;
+      font-weight: 600;
+      color: var(--color-secondary);
+    }
+
+    /* Modal / extended view */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background-color: var(--color-white);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    .modal-box img { width: 100%; height: 240px; object-fit: cover; }
+
+    .modal-content-inner { padding: 1.4rem 1.6rem 1.8rem; }
+
+    .modal-close {
+      position: absolute;
+      top: 0.7rem; right: 0.9rem;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .modal-close:hover { background: var(--color-primary); }
+
+    .modal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-neutral-mid);
+    }
+    .modal-controls button {
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+    }
+
+    /* Theme classes applied to modal content via JS */
+    .modal-box.theme-light { background-color: var(--color-white); color: var(--color-neutral-dark); }
+    .modal-box.theme-light h2 { color: var(--color-secondary); }
+
+    .modal-box.theme-dark { background-color: var(--color-secondary); color: var(--color-white); }
+    .modal-box.theme-dark h2 { color: var(--color-white); }
+
+    .modal-box.theme-warm { background-color: #FFF4E8; color: #4a2e0d; }
+    .modal-box.theme-warm h2 { color: #4a2e0d; }
+
+    .modal-box.font-serif .modal-content-inner { font-family: Georgia, 'Times New Roman', serif; }
+    .modal-box.font-mono .modal-content-inner { font-family: 'Courier New', monospace; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="site-header-inner">
+      <a href="home.html" class="site-logo">
+        <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="ais.html">Action Impact Simulator</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Gallery</h1>
+      <p>Click any image to see more about it. You can change how the detail view looks using the controls inside.</p>
+    </div>
+
+    <!-- ============================================================
+         GALLERY THUMBNAILS — each has data attributes JS reads to
+         populate the modal. Add/remove data-* attributes as needed.
+         ============================================================ -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="thumb" tabindex="0"
+           data-title="Reading Circle Initiative"
+           data-desc="A weekly peer-led reading circle where older students help younger ones build reading confidence through short, low-pressure sessions."
+           data-img="images/gallery-1.jpg">
+        <img src="images/gallery-1.jpg" alt="Students sitting in a circle reading together">
+        <p class="thumb-caption">Reading Circle Initiative</p>
+      </div>
+
+      <div class="thumb" tabindex="0"
+           data-title="Shared Textbook Library"
+           data-desc="A donation-based shelf of second-hand textbooks that any student in the community can borrow for free during term time."
+           data-img="images/gallery-2.jpg">
+        <img src="images/gallery-2.jpg" alt="Shelf of donated textbooks organised by subject">
+        <p class="thumb-caption">Shared Textbook Library</p>
+      </div>
+
+      <div class="thumb" tabindex="0"
+           data-title="After-School Homework Club"
+           data-desc="A volunteer-run space where students can get help with homework in a quiet, supported environment after regular classes end."
+           data-img="images/gallery-3.jpg">
+        <img src="images/gallery-3.jpg" alt="Volunteer helping a student with homework at a desk">
+        <p class="thumb-caption">After-School Homework Club</p>
+      </div>
+
+      <div class="thumb" tabindex="0"
+           data-title="Digital Literacy Workshop"
+           data-desc="A short workshop series teaching basic computer and internet skills to students who don't have regular access to technology at home."
+           data-img="images/gallery-4.jpg">
+        <img src="images/gallery-4.jpg" alt="Students learning basic computer skills on laptops">
+        <p class="thumb-caption">Digital Literacy Workshop</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       MODAL / EXTENDED VIEW — hidden by default, controlled by JS.
+       ============================================================ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box theme-light" id="modalBox">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close extended view">&times;</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-content-inner">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+
+        <div class="modal-controls">
+          <div>
+            <strong>Colour:</strong>
+            <button class="btn btn-outline" data-theme="theme-light">Light</button>
+            <button class="btn btn-outline" data-theme="theme-dark">Dark</button>
+            <button class="btn btn-outline" data-theme="theme-warm">Warm</button>
+          </div>
+          <div>
+            <strong>Font:</strong>
+            <button class="btn btn-outline" data-font="">Default</button>
+            <button class="btn btn-outline" data-font="font-serif">Serif</button>
+            <button class="btn btn-outline" data-font="font-mono">Mono</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>TEACH</h4>
+        <p>An SDG 4 (Quality Education) awareness &amp; action project.</p>
+      </div>
+      <div>
+        <h4>Your Page</h4>
+        <ul>
+          <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+          <li><a href="validation_ST1.html">Validation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Team</h4>
+        <ul>
+          <li>Student 1 — Template, Home, Gallery</li>
+          <li>Student 2 — Splash Screen, AIS</li>
+          <li>Student 3 — Feedback, Team</li>
+          <li>Student 4 — Profile, Sitemap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 TEACH Project — Web Design &amp; Development Coursework (4COSC011W)
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — all interactivity for the Gallery page.
+       ============================================================ -->
+  <script>
+    const thumbs = document.querySelectorAll('.thumb');
+    const overlay = document.getElementById('modalOverlay');
+    const modalBox = document.getElementById('modalBox');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const closeBtn = document.getElementById('modalCloseBtn');
+
+    // --- Hover interaction handled via JS event listeners ---
+    thumbs.forEach(thumb => {
+      thumb.addEventListener('mouseenter', () => thumb.classList.add('is-hovered'));
+      thumb.addEventListener('mouseleave', () => thumb.classList.remove('is-hovered'));
+      thumb.addEventListener('focus', () => thumb.classList.add('is-hovered'));
+      thumb.addEventListener('blur', () => thumb.classList.remove('is-hovered'));
+
+      // --- Click-to-expand interaction ---
+      thumb.addEventListener('click', () => openModal(thumb));
+      thumb.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(thumb);
+        }
+      });
+    });
+
+    function openModal(thumb) {
+      modalImg.src = thumb.dataset.img;
+      modalImg.alt = thumb.dataset.title;
+      modalTitle.textContent = thumb.dataset.title;
+      modalDesc.textContent = thumb.dataset.desc;
+      overlay.classList.add('open');
+      closeBtn.focus();
+    }
+
+    // --- Close / collapse interaction ---
+    function closeModal() {
+      overlay.classList.remove('open');
+    }
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal(); // click outside the modal box
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+    });
+
+    // --- User customisation: colour scheme (extended view only) ---
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalBox.classList.remove('theme-light', 'theme-dark', 'theme-warm');
+        modalBox.classList.add(btn.dataset.theme);
+      });
+    });
+
+    // --- User customisation: font style (extended view only) ---
+    document.querySelectorAll('[data-font]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalBox.classList.remove('font-serif', 'font-mono');
+        if (btn.dataset.font) modalBox.classList.add(btn.dataset.font);
+      });
+    });
+  </script>
+
+</body>
+</html>

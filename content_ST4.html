@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEACH | Barriers in Quality Education</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 1. In-page section navigation list */
+    .content-nav {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-neutral-mid);
+      border-radius: var(--radius);
+      padding: 1rem 1.3rem;
+      margin-bottom: 2rem;
+    }
+    .content-nav h2 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--color-secondary); }
+    .content-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .content-nav a {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      background-color: var(--color-neutral-light);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .content-nav a:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+    /* 2. Section spacing + top border accent */
+    .content-section {
+      padding: 1.6rem 0;
+      border-top: 1px solid var(--color-neutral-mid);
+      scroll-margin-top: 90px;
+    }
+    .content-section:first-of-type { border-top: none; }
+
+    /* 3. Two-column text + image layout on wider screens */
+    .content-flex {
+      display: flex;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .content-flex > .content-text { flex: 1 1 300px; }
+    .content-flex > img {
+      flex: 1 1 260px;
+      max-width: 340px;
+      width: 340px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+
+    /* 4. Reverse image/text order on alternating sections */
+    .content-flex.reverse { flex-direction: row-reverse; }
+
+    /* 5. Highlight box for action checklist */
+    .checklist-box {
+      background-color: var(--color-neutral-light);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      margin-top: 1rem;
+    }
+    .checklist-box li { margin-bottom: 0.4rem; }
+
+    /* 6. Pull-quote styling for emphasis */
+    .pull-quote {
+      background-color: var(--color-secondary);
+      color: var(--color-white);
+      padding: 1.4rem 1.8rem;
+      border-radius: var(--radius);
+      font-size: 1.05rem;
+      font-style: italic;
+      margin: 1.5rem 0;
+      text-align: center;
+      line-height: 1.5;
+    }
+      .footer-heading { color: var(--color-white); font-size: 1rem; margin-bottom: 0.6rem; font-family: var(--font-heading); }
+  </style>
+</head>
+<body>
+
+  <a id="top"></a>
+
+  <header>
+    <div class="site-header-inner">
+      <a href="home.html" class="site-logo">
+        <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="ais.html">Action Impact Simulator</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Barriers in Quality Education</h1>
+      <p>Understanding the obstacles that prevent millions from accessing fair, inclusive, and effective learning opportunities.</p>
+    </div>
+
+    <!-- ============================================================
+         INTERNAL NAVIGATION MENU (spec §4.10.4 &amp; §4.10.5)
+         ============================================================ -->
+    <nav class="content-nav" aria-label="Page sections">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#economic">Economic Barriers</a></li>
+        <li><a href="#geographic">Geographic Barriers</a></li>
+        <li><a href="#social">Social &amp; Cultural Barriers</a></li>
+        <li><a href="#digital">The Digital Divide</a></li>
+        <li><a href="#disability">Disability &amp; Inclusion</a></li>
+        <li><a href="#action">What Can We Do?</a></li>
+      </ul>
+    </nav>
+
+    <!-- ============================================================
+         SECTION 1: Economic Barriers
+         ============================================================ -->
+    <section id="economic" class="content-section">
+      <h2>Economic Barriers</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>Poverty remains the single largest obstacle to quality education worldwide. When families struggle to meet basic needs like food and shelter, education becomes a luxury rather than a right. Children in low-income households are often pulled out of school to contribute to household income, trapping entire generations in a cycle of poverty and limited opportunity.</p>
+          <p>The cost of education extends far beyond tuition fees. Uniforms, textbooks, transport, and examination fees accumulate into sums that are unreachable for many families. Even in systems where schooling is labelled "free," hidden costs — stationery, extra tuition classes, and technology — push students out quietly, without anyone formally denying them access.</p>
+        </div>
+        <!-- Image 1 of 5 (spec §4.10.7: at least 4 images with alt text) -->
+        <img class="styled-img" src="images/barrier-economic.jpg" alt="A student studying in difficult conditions, representing economic barriers to accessing quality education">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: Geographic &amp; Infrastructure Barriers
+         ============================================================ -->
+    <section id="geographic" class="content-section">
+      <h2>Geographic &amp; Infrastructure Barriers</h2>
+      <div class="content-flex reverse">
+        <div class="content-text">
+          <p>Where you are born should not determine the quality of education you receive, yet geography shapes educational outcomes dramatically. Students in rural and remote areas often walk hours to reach the nearest school, and the schools they arrive at are frequently under-resourced, overcrowded, and lacking qualified teachers.</p>
+          <p>Infrastructure gaps extend to the basics: electricity, clean water, and sanitation. A school without proper toilets disproportionately affects girls, who may drop out once they reach adolescence. Without electricity, evening study becomes impossible and digital learning tools are entirely out of reach.</p>
+        </div>
+        <!-- Image 2 -->
+        <img class="styled-img" src="images/barrier-rural.jpg" alt="A rural school with limited resources, highlighting geographic barriers to education">
+      </div>
+    </section>
+
+    <!-- Pull Quote -->
+    <div class="pull-quote">
+      &ldquo;Education is the most powerful weapon which you can use to change the world &mdash; but only when everyone can access it equally.&rdquo; &mdash; Inspired by SDG 4
+    </div>
+
+    <!-- ============================================================
+         SECTION 3: Social &amp; Cultural Barriers
+         ============================================================ -->
+    <section id="social" class="content-section">
+      <h2>Social &amp; Cultural Barriers</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>Deep-rooted cultural norms and social expectations continue to keep millions of children — particularly girls and marginalised communities — away from classrooms. In many societies, early marriage, domestic responsibilities, and gender bias limit educational participation long before a child finishes school.</p>
+          <p>Language is another critical barrier. When instruction is delivered in a language different from the one spoken at home, students struggle to keep up. Indigenous and minority-language communities often face the impossible choice between cultural identity and academic success.</p>
+        </div>
+        <!-- Image 3 -->
+        <img class="styled-img" src="images/barrier-social.jpg" alt="Students from diverse backgrounds in a community setting, highlighting social barriers to educational access">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: The Digital Divide
+         ============================================================ -->
+    <section id="digital" class="content-section">
+      <h2>The Digital Divide</h2>
+      <div class="content-flex reverse">
+        <div class="content-text">
+          <p>The COVID-19 pandemic exposed a gap that had been growing for years. When schools shifted online overnight, students without internet access or personal devices were left behind immediately. This deepened existing inequalities and created learning losses that many are still recovering from.</p>
+          <p>Even as schools reopened, digital literacy gaps persist. Students in well-resourced schools gained familiarity with online collaboration tools, while others returned to analogue classrooms without those skills. The divide is no longer just about device access — it is about capability and the compound advantage digital fluency provides.</p>
+        </div>
+        <!-- Image 4 -->
+        <img class="styled-img" src="images/barrier-digital.jpg" alt="A student using a shared device for online learning, representing the digital divide in education">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: Disability &amp; Inclusion
+         ============================================================ -->
+    <section id="disability" class="content-section">
+      <h2>Disability &amp; Inclusion</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>Students with disabilities face compounded barriers: inaccessible school buildings, a lack of assistive technology, curricula that do not accommodate diverse learning needs, and social stigma that treats disability as inability. According to UNESCO, children with disabilities are 2.5 times more likely to never attend school.</p>
+          <p>Inclusive education requires more than policy changes — it demands a fundamental shift in how learning environments are designed, delivered, and valued. Schools need ramps, screen readers, sign language interpreters, and teachers trained to adapt their methods to every learner in the room.</p>
+        </div>
+        <!-- Image 5 -->
+        <img class="styled-img" src="images/barrier-infra.jpg" alt="Students learning together outdoors due to lack of accessible classroom infrastructure">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: What Can We Do?
+         ============================================================ -->
+    <section id="action" class="content-section">
+      <h2>What Can We Do?</h2>
+      <p>Recognising these barriers is only the first step. As students, community members, and future professionals, we can take realistic, everyday actions that chip away at these barriers from the ground up.</p>
+
+      <div class="checklist-box">
+        <ul>
+          <li><strong>As students:</strong> Volunteer as peer tutors, organise inclusive study groups, advocate for accessible policies within your institution, and share your notes and resources freely.</li>
+          <li><strong>As community members:</strong> Support local scholarship funds, donate used textbooks and devices, and mentor younger students in your neighbourhood.</li>
+          <li><strong>As future professionals:</strong> Design accessible products, advocate for equitable hiring practices, and support organisations working to dismantle barriers to learning.</li>
+          <li><strong>Right now:</strong> Explore programmes on our <a href="feedback.html">Feedback &amp; Programme Directory</a> page and take the <a href="ais.html">Action Impact Simulator</a> to see what difference your choices make.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Go-to-top button (spec §4.10.6 — HTML+CSS only, position:fixed via global .go-top) -->
+  <a href="#top" class="go-top" aria-label="Go to top of page">&uarr; Top</a>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-heading"><strong>TEACH</strong></p>
+        <p>An SDG 4 (Quality Education) awareness &amp; action project.</p>
+      </div>
+      <div>
+        <p class="footer-heading"><strong>Your Page</strong></p>
+        <ul>
+          <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+          <li><a href="validation_ST4.html">Validation</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading"><strong>Team</strong></p>
+        <ul>
+          <li>Student 1 — Template, Home, Gallery</li>
+          <li>Student 2 — Splash Screen, AIS</li>
+          <li>Student 3 — Feedback, Team</li>
+          <li>Student 4 — Profile, Sitemap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 TEACH Project — Web Design &amp; Development Coursework (4COSC011W)
+    </div>
+  </footer>
+
+</body>
+</html>

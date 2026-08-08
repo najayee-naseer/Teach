@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TEACH | Validation - Student 2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: #f5f7fa;
+
+            color: #333;
+
+            line-height: 1.7;
+
+        }
+
+        a {
+
+            text-decoration: none;
+
+        }
+
+        img {
+
+            max-width: 100%;
+
+            display: block;
+
+        }
+
+        /* ===========================
+HEADER
+=========================== */
+
+        header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 9999;
+
+            background: #18262b;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+
+        }
+
+        .site-header-inner {
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            height: 82px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 35px;
+
+        }
+
+        .site-logo img {
+
+            height: 46px;
+
+            transition: .3s;
+
+        }
+
+        .site-logo img:hover {
+
+            transform: scale(1.05);
+
+        }
+
+        .main-nav ul {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+
+        }
+
+        .main-nav li {
+
+            list-style: none;
+
+        }
+
+        .main-nav a {
+
+            color: #fff;
+
+            font-weight: 600;
+
+            padding: 13px 18px;
+
+            border-radius: 12px;
+
+            transition: .3s;
+
+        }
+
+        .main-nav a:hover {
+
+            background: rgba(255, 255, 255, .08);
+
+        }
+
+        .main-nav a.active {
+
+            background: #d81f32;
+
+        }
+
+        /* ===========================
+HERO
+=========================== */
+
+        .validation-hero {
+
+            background: linear-gradient(135deg, #18262b, #253a42);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 90px 20px;
+
+            border-radius: 0 0 22px 22px;
+
+        }
+
+        .validation-hero h1 {
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 3rem;
+
+            margin-bottom: 15px;
+
+        }
+
+        .validation-hero p {
+
+            font-size: 1.1rem;
+
+            max-width: 700px;
+
+            margin: auto;
+
+        }
+
+        /* ===========================
+MAIN
+=========================== */
+
+        main {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 60px 20px 80px;
+
+        }
+
+        .validation-card {
+
+            background: #fff;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            margin-bottom: 40px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+        }
+
+        .validation-card h2 {
+
+            font-family: 'Poppins', sans-serif;
+
+            color: #18262b;
+
+            margin-bottom: 25px;
+
+            position: relative;
+
+        }
+
+        .validation-card h2::after {
+
+            content: "";
+
+            width: 70px;
+
+            height: 4px;
+
+            background: #d81f32;
+
+            display: block;
+
+            margin-top: 10px;
+
+            border-radius: 10px;
+
+        }
+
+        .validation-card p {
+
+            color: #555;
+
+            line-height: 1.9;
+
+            text-align: justify;
+
+        }
+
+        /* ===========================
+VALIDATION IMAGE
+=========================== */
+
+        .validation-image {
+
+            margin-top: 30px;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            border: 1px solid #ddd;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+
+        }
+
+        .validation-image img {
+
+            width: 100%;
+
+            display: block;
+
+        }
+
+        /* ===========================
+GRID
+=========================== */
+
+        .validation-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+
+            gap: 35px;
+
+        }
+
+        .validation-box {
+
+            background: #f8fafc;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            border-top: 5px solid #d81f32;
+
+            transition: .35s;
+
+        }
+
+        .validation-box:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 15px 25px rgba(0, 0, 0, .10);
+
+        }
+
+        .validation-box h3 {
+
+            font-family: 'Poppins', sans-serif;
+
+            color: #18262b;
+
+            margin-bottom: 18px;
+
+        }
+
+        .validation-box p {
+
+            margin-top: 18px;
+
+        }
+
+        /* ===========================
+REFLECTION
+=========================== */
+
+        .reflection {
+
+            background: #18262b;
+
+            color: white;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+        }
+
+        .reflection h2 {
+
+            color: white;
+
+        }
+
+        .reflection h2::after {
+
+            background: #d81f32;
+
+        }
+
+        .reflection p {
+
+            color: #e8e8e8;
+
+        }
+
+        /* ===========================
+FOOTER
+=========================== */
+
+        footer {
+
+            margin-top: 80px;
+
+            background: #18262b;
+
+            color: white;
+
+        }
+
+        .footer-inner {
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            padding: 60px 40px;
+
+            display: grid;
+
+            grid-template-columns: 2fr 1fr 1.5fr;
+
+            gap: 60px;
+
+        }
+
+        .footer-inner h3 {
+
+            font-family: 'Poppins', sans-serif;
+
+            margin-bottom: 20px;
+
+        }
+
+        .footer-inner p {
+
+            color: #d6d6d6;
+
+            line-height: 1.8;
+
+        }
+
+        .footer-inner ul {
+
+            padding: 0;
+
+        }
+
+        .footer-inner li {
+
+            list-style: none;
+
+            margin-bottom: 14px;
+
+        }
+
+        .footer-inner a {
+
+            color: #d6d6d6;
+
+            transition: .3s;
+
+        }
+
+        .footer-inner a:hover {
+
+            color: white;
+
+            padding-left: 8px;
+
+        }
+
+        .footer-bottom {
+
+            text-align: center;
+
+            padding: 22px;
+
+            border-top: 1px solid rgba(255, 255, 255, .08);
+
+            color: #c7c7c7;
+
+        }
+
+        /* ===========================
+RESPONSIVE
+=========================== */
+
+        @media(max-width:900px) {
+
+            .validation-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .footer-inner {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .validation-hero {
+
+                padding: 70px 20px;
+
+            }
+
+            .validation-hero h1 {
+
+                font-size: 2.2rem;
+
+            }
+
+            .validation-card {
+
+                padding: 25px;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="site-header-inner">
+
+            <a href="home.html" class="site-logo">
+
+                <img src="images/logo.jpg.jpeg" alt="TEACH Logo">
+
+            </a>
+
+            <nav class="main-nav">
+
+                <ul>
+
+                    <li><a href="home.html">Home</a></li>
+
+                    <li><a href="gallery.html">Gallery</a></li>
+
+                    <li><a href="ais.html">Action Impact Simulator</a></li>
+
+                    <li><a href="feedback.html">Feedback</a></li>
+
+                    <li><a href="team.html">Team</a></li>
+
+                    <li><a href="profile.html">Profile</a></li>
+
+                    <li><a href="sitemap.html">Sitemap</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="validation-hero">
+
+            <h1>Validation Page</h1>
+
+            <p>
+
+                Student 2 – Validation evidence for the Splash Screen, Action Impact Simulator,
+                Content Page and Page Editor.
+
+            </p>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Introduction</h2>
+
+            <p>
+
+                This page presents the validation evidence for all webpages developed by
+                Student 2. Each page was checked using the W3C HTML Validator to ensure
+                that the source code follows HTML5 standards and contains no structural
+                errors. The screenshots below demonstrate the successful validation
+                results for each webpage.
+
+            </p>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Splash Screen Validation</h2>
+
+            <div class="validation-grid">
+
+                <div class="validation-box">
+
+                    <h3>HTML Validation</h3>
+
+                    <div class="validation-image">
+
+                        <img src="images/validation/html/splash-html-validation.png"
+                            alt="Splash Screen HTML Validation">
+
+                    </div>
+
+                    <p>
+
+                        The Splash Screen was successfully validated using the
+                        W3C HTML Validator. The validator reported no errors or
+                        warnings, confirming that the page follows HTML5
+                        standards. The loading animation, countdown timer,
+                        automatic redirection and Skip Intro button are
+                        implemented using valid HTML.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="validation-card">
+
+            <h2>Action Impact Simulator Validation</h2>
+
+            <div class="validation-grid">
+
+                <div class="validation-box">
+
+                    <h3>HTML Validation</h3>
+
+                    <div class="validation-image">
+
+                        <img src="images/validation/html/ais-html-validation.png" alt="AIS HTML Validation">
+
+                    </div>
+
+                    <p>
+
+                        The Action Impact Simulator successfully passed the W3C
+                        HTML validation with no errors or warnings. Semantic HTML
+                        elements were used throughout the page, while JavaScript
+                        functionality was implemented without affecting the HTML
+                        validity.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Content Page Validation</h2>
+
+            <div class="validation-grid">
+
+                <div class="validation-box">
+
+                    <h3>HTML Validation</h3>
+
+                    <div class="validation-image">
+
+                        <img src="images/validation/html/content-html-validation.png"
+                            alt="Content Page HTML Validation">
+
+                    </div>
+
+                    <p>
+
+                        The Content Page was validated using the W3C HTML Validator
+                        and successfully passed with no errors or warnings. The page
+                        uses semantic HTML5 elements, a logical heading hierarchy,
+                        accessible images with alternative text and a responsive
+                        structure that complies with HTML5 standards.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="validation-card">
+
+            <h2>Page Editor Validation</h2>
+
+            <div class="validation-grid">
+
+                <div class="validation-box">
+
+                    <h3>HTML Validation</h3>
+
+                    <div class="validation-image">
+
+                        <img src="images/validation/html/page-editor-html-validation.png"
+                            alt="Page Editor HTML Validation">
+
+                    </div>
+
+                    <p>
+
+                        The Page Editor was validated using the W3C HTML Validator.
+                        After correcting the heading hierarchy in the footer, the
+                        webpage complied with HTML5 standards. The remaining notices
+                        displayed by the validator were generated by third-party
+                        antivirus browser injection and are not part of the submitted
+                        webpage source code.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="validation-card">
+
+            <h2>Validation Page Validation</h2>
+
+            <div class="validation-grid">
+
+                <div class="validation-box">
+
+                    <h3>HTML Validation</h3>
+
+                    <div class="validation-image">
+
+                        <img src="images/validation/html/validation-page-html-validation.png"
+                            alt="Validation Page HTML Validation">
+
+                    </div>
+
+                    <p>
+
+                        After completing the Validation Page, it was checked using the
+                        W3C HTML Validator to ensure that the page complied with HTML5
+                        standards. The validation confirmed that the document contained
+                        no structural errors or warnings, demonstrating that semantic
+                        HTML elements, heading hierarchy and document structure were
+                        implemented correctly.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="reflection">
+
+            <h2>Reflection</h2>
+
+            <p>
+
+                Validation was an important step in developing this coursework.
+                Using the W3C HTML Validator helped identify structural issues,
+                improve semantic markup and ensure that every webpage complied with
+                HTML5 standards. During development, heading hierarchy issues were
+                corrected and the final webpages successfully validated. This
+                process improved the quality, accessibility and maintainability of
+                the website while providing confidence that the developed pages
+                follow recognised web development standards.
+
+            </p>
+
+        </section>
+
+
+        <footer>
+
+            <div class="footer-inner">
+
+                <div>
+
+                    <h3>TEACH</h3>
+
+                    <p>
+                        An SDG 4 (Quality Education) awareness project created for the
+                        Web Design and Development coursework. This Validation Page
+                        demonstrates the successful HTML validation of all webpages
+                        developed by Student 2.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Student 2</h3>
+
+                    <ul>
+
+                        <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+
+                        <li><a href="validation_ST2.html">Validation Page</a></li>
+
+                        <li><a href="ais.html">Action Impact Simulator</a></li>
+
+                        <li><a href="content_ST2.html">Content Page</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div>
+
+                    <h3>Pages Validated</h3>
+
+                    <ul>
+
+                        <li>Splash Screen</li>
+
+                        <li>Action Impact Simulator</li>
+
+                        <li>Content Page</li>
+
+                        <li>Page Editor</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                &copy; 2026 TEACH Project — Student 2 Validation Page
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

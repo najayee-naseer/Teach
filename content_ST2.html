@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEACH | How Students Can Improve Education</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================================
+   GOOGLE FONTS
+========================================================== */
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+
+        /* ==========================================================
+   GLOBAL
+========================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: #f5f7fa;
+
+            color: #2d3436;
+
+            line-height: 1.8;
+
+        }
+
+        a {
+
+            text-decoration: none;
+
+        }
+
+        ul {
+
+            list-style: none;
+
+        }
+
+        img {
+
+            display: block;
+
+            max-width: 100%;
+
+        }
+
+        main {
+
+            max-width: 1400px;
+
+            margin: auto;
+
+        }
+
+
+
+        /* ==========================================================
+   HEADER
+========================================================== */
+
+        header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 9999;
+
+            background: #18262b;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+
+        }
+
+        .site-header-inner {
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            height: 82px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 35px;
+
+        }
+
+        .site-logo img {
+
+            height: 46px;
+
+            transition: .3s;
+
+        }
+
+        .site-logo img:hover {
+
+            transform: scale(1.05);
+
+        }
+
+
+
+        /* ==========================================================
+   NAVIGATION
+========================================================== */
+
+        .main-nav ul {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+
+        }
+
+        .main-nav li {
+
+            list-style: none;
+
+        }
+
+        .main-nav a {
+
+            color: white;
+
+            font-weight: 600;
+
+            font-size: 1rem;
+
+            padding: 13px 18px;
+
+            border-radius: 12px;
+
+            transition: .3s;
+
+        }
+
+        .main-nav a:hover {
+
+            background: rgba(255, 255, 255, .08);
+
+        }
+
+        .main-nav a.active {
+
+            background: #d81f32;
+
+            color: white;
+
+        }
+
+
+
+        /* ==========================================================
+   HERO
+========================================================== */
+
+        .hero {
+
+            position: relative;
+
+            height: 370px;
+
+            border-radius: 0 0 25px 25px;
+
+            margin-bottom: 45px;
+
+            min-height: 380px;
+
+            max-height: 560px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 60px 40px;
+
+            overflow: hidden;
+
+            border-radius: 0 0 22px 22px;
+
+            margin-bottom: 60px;
+
+            background:
+
+                linear-gradient(rgba(0, 0, 0, .45),
+
+                    rgba(0, 0, 0, .45)),
+
+                url("images/content-st2-banner.jpg") center center/cover no-repeat;
+
+        }
+
+
+
+        /* soft overlay */
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+
+                linear-gradient(to bottom,
+
+                    rgba(0, 0, 0, .15),
+
+                    rgba(0, 0, 0, .35));
+
+        }
+
+
+
+        /* content */
+
+        .hero h1 {
+
+            position: relative;
+
+            z-index: 2;
+
+            font-family: 'Poppins', sans-serif;
+
+            color: white;
+
+            font-size: clamp(2.5rem, 5vw, 4rem);
+
+            font-weight: 700;
+
+            margin-bottom: 20px;
+
+            text-shadow:
+
+                0 4px 18px rgba(0, 0, 0, .35);
+
+        }
+
+        .hero p {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 760px;
+
+            color: #f1f1f1;
+
+            font-size: 1.12rem;
+
+            line-height: 2;
+
+            margin-bottom: 35px;
+
+        }
+
+
+
+        /* hero button */
+
+        .hero a {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: inline-block;
+
+            background: #d81f32;
+
+            color: white;
+
+            padding: 15px 34px;
+
+            border-radius: 50px;
+
+            font-weight: 600;
+
+            transition: .35s;
+
+        }
+
+        .hero a:hover {
+
+            background: #b71627;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 25px rgba(216, 31, 50, .35);
+
+        }
+
+        /* ==========================================================
+   CONTENT NAVIGATION
+========================================================== */
+
+        .content-nav {
+
+            background: linear-gradient(135deg, #ffffff, #f9fbfd);
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            margin-bottom: 55px;
+
+            box-shadow:
+
+                0 10px 35px rgba(0, 0, 0, .06);
+
+            border: 1px solid #edf1f5;
+
+        }
+
+        .content-nav h2 {
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 2rem;
+
+            color: #18262b;
+
+            margin-bottom: 25px;
+
+            position: relative;
+
+        }
+
+        .content-nav h2::after {
+
+            content: "";
+
+            display: block;
+
+            width: 75px;
+
+            height: 4px;
+
+            background: #d81f32;
+
+            border-radius: 20px;
+
+            margin-top: 12px;
+
+        }
+
+        .content-nav ul {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 18px;
+
+        }
+
+        .content-nav li {
+
+            list-style: none;
+
+        }
+
+        .content-nav a {
+
+            display: inline-block;
+
+            padding: 13px 26px;
+
+            border-radius: 40px;
+
+            background: #eef2f6;
+
+            color: #2f3640;
+
+            font-weight: 600;
+
+            transition: .35s;
+
+        }
+
+        .content-nav a:hover {
+
+            background: #d81f32;
+
+            color: white;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 25px rgba(216, 31, 50, .25);
+
+        }
+
+
+
+        /* ==========================================================
+   CONTENT SECTION
+========================================================== */
+
+        .content-section {
+
+            background: white;
+
+            margin-bottom: 55px;
+
+            padding: 45px;
+
+            border-radius: 22px;
+
+            box-shadow:
+
+                0 12px 30px rgba(0, 0, 0, .07);
+
+            transition: .35s;
+
+        }
+
+        .content-section:hover {
+
+            transform: translateY(-4px);
+
+        }
+
+        .content-section h2 {
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 2rem;
+
+            color: #18262b;
+
+            margin-bottom: 30px;
+
+            position: relative;
+
+        }
+
+        .content-section h2::after {
+
+            content: "";
+
+            display: block;
+
+            width: 90px;
+
+            height: 4px;
+
+            background: #d81f32;
+
+            margin-top: 12px;
+
+            border-radius: 20px;
+
+        }
+
+
+
+        /* ==========================================================
+   FLEX LAYOUT
+========================================================== */
+
+        .content-flex {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 50px;
+
+            flex-wrap: wrap;
+
+        }
+
+        .content-text {
+
+            flex: 1;
+
+            min-width: 320px;
+
+        }
+
+        .content-text p {
+
+            color: #555;
+
+            font-size: 1.05rem;
+
+            text-align: justify;
+
+            margin-bottom: 18px;
+
+            line-height: 2;
+
+        }
+
+
+
+        /* ==========================================================
+   IMAGES
+========================================================== */
+
+        .content-image {
+
+            flex: 0 0 380px;
+
+        }
+
+        .content-image img {
+
+            width: 100%;
+
+            height: 260px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            transition: .45s;
+
+            box-shadow:
+
+                0 15px 35px rgba(0, 0, 0, .15);
+
+        }
+
+        .content-image img:hover {
+
+            transform:
+
+                scale(1.05) rotate(.4deg);
+
+        }
+
+
+
+        /* ==========================================================
+   TIPS BOX
+========================================================== */
+
+        .tips {
+
+            margin-top: 28px;
+
+            background:
+
+                linear-gradient(135deg,
+
+                    #fff8f8,
+
+                    #fffdfd);
+
+            border-left: 6px solid #d81f32;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            box-shadow:
+
+                0 8px 20px rgba(0, 0, 0, .05);
+
+        }
+
+        .tips h3 {
+
+            font-family: 'Poppins', sans-serif;
+
+            color: #d81f32;
+
+            margin-bottom: 16px;
+
+        }
+
+        .tips ul {
+
+            padding-left: 22px;
+
+        }
+
+        .tips li {
+
+            margin: 12px 0;
+
+            line-height: 1.8;
+
+            color: #444;
+
+        }
+
+        /* ==========================================================
+   ACTION BOX
+========================================================== */
+
+        .action-box {
+
+            background:
+                linear-gradient(135deg, #ffffff, #fdf7f8);
+
+            border-left: 6px solid #d81f32;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            margin-top: 20px;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .08);
+
+        }
+
+        .action-box p {
+
+            font-size: 1.05rem;
+
+            color: #555;
+
+            line-height: 1.9;
+
+            margin-bottom: 20px;
+
+        }
+
+        .action-box ol {
+
+            margin: 25px 0;
+
+            padding-left: 28px;
+
+        }
+
+        .action-box li {
+
+            margin: 15px 0;
+
+            font-size: 1.05rem;
+
+            line-height: 1.8;
+
+            color: #333;
+
+        }
+
+        .action-box li::marker {
+
+            color: #d81f32;
+
+            font-weight: bold;
+
+        }
+
+
+
+        /* ==========================================================
+   CONCLUSION
+========================================================== */
+
+        .conclusion {
+
+            background: white;
+
+            border-radius: 22px;
+
+            padding: 45px;
+
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, .07);
+
+        }
+
+        .conclusion h2 {
+
+            font-family: 'Poppins', sans-serif;
+
+            margin-bottom: 25px;
+
+            color: #18262b;
+
+        }
+
+        .conclusion p {
+
+            color: #555;
+
+            font-size: 1.05rem;
+
+            line-height: 2;
+
+            text-align: justify;
+
+            margin-bottom: 18px;
+
+        }
+
+
+
+        /* ==========================================================
+   GO TO TOP BUTTON
+========================================================== */
+
+        .go-top {
+
+            position: fixed;
+
+            bottom: 30px;
+
+            right: 30px;
+
+            width: 60px;
+
+            height: 60px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            border-radius: 50%;
+
+            background: #d81f32;
+
+            color: white;
+
+            font-size: 1.5rem;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, .25);
+
+            transition: .35s;
+
+            z-index: 999;
+
+        }
+
+        .go-top:hover {
+
+            transform:
+                translateY(-6px) scale(1.08);
+
+            background: #b81728;
+
+        }
+
+
+
+        /* ==========================================================
+   SMOOTH CARD ANIMATION
+========================================================== */
+
+        .content-section {
+
+            animation: fadeUp .8s ease;
+
+        }
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(40px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+
+        /* ==========================================================
+   GENERAL HOVER EFFECT
+========================================================== */
+
+        .content-section:hover {
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, .10);
+
+        }
+
+
+
+        /* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+        ::-webkit-scrollbar {
+
+            width: 10px;
+
+        }
+
+        ::-webkit-scrollbar-track {
+
+            background: #eef1f5;
+
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #c8ccd1;
+
+            border-radius: 20px;
+
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+
+            background: #9ca3af;
+
+        }
+
+
+
+        /* ==========================================================
+   TEXT SELECTION
+========================================================== */
+
+        ::selection {
+
+            background: #d81f32;
+
+            color: white;
+
+        }
+
+        /* ==========================================================
+    FOOTER
+========================================================== */
+
+        footer {
+
+            margin-top: 80px;
+
+            background: #18262b;
+
+            color: white;
+
+        }
+
+        .footer-inner {
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            padding: 60px 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1.5fr;
+
+            gap: 60px;
+
+        }
+
+        .footer-inner h4 {
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 1.3rem;
+
+            margin-bottom: 20px;
+
+            color: white;
+
+        }
+
+        .footer-inner p {
+
+            color: #cfd8dc;
+
+            line-height: 1.9;
+
+        }
+
+        .footer-inner ul {
+
+            padding: 0;
+
+        }
+
+        .footer-inner li {
+
+            list-style: none;
+
+            margin-bottom: 14px;
+
+        }
+
+        .footer-inner a {
+
+            color: #d9e1e5;
+
+            transition: .3s;
+
+        }
+
+        .footer-inner a:hover {
+
+            color: white;
+
+            padding-left: 8px;
+
+        }
+
+        .footer-bottom {
+
+            text-align: center;
+
+            padding: 22px;
+
+            border-top: 1px solid rgba(255, 255, 255, .08);
+
+            color: #bcc6ca;
+
+            font-size: .95rem;
+
+        }
+
+
+
+        /* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+        @media(max-width:1100px) {
+
+            .content-flex {
+
+                flex-direction: column;
+
+            }
+
+            .content-image {
+
+                width: 100%;
+
+                flex: 1;
+
+            }
+
+            .content-image img {
+
+                width: 100%;
+
+                max-width: 650px;
+
+                margin: auto;
+
+                height: 320px;
+
+            }
+
+            .footer-inner {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+
+            }
+
+            .main-nav ul {
+
+                gap: 8px;
+
+            }
+
+            .main-nav a {
+
+                padding: 10px 14px;
+
+                font-size: .95rem;
+
+            }
+
+        }
+
+
+
+        @media(max-width:768px) {
+
+            .hero {
+
+                height: 420px;
+
+                padding: 40px 20px;
+
+            }
+
+            .hero h1 {
+
+                font-size: 2.2rem;
+
+            }
+
+            .hero p {
+
+                font-size: 1rem;
+
+            }
+
+            .site-header-inner {
+
+                flex-direction: column;
+
+                justify-content: center;
+
+                height: auto;
+
+                padding: 20px;
+
+            }
+
+            .main-nav {
+
+                margin-top: 18px;
+
+            }
+
+            .main-nav ul {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+            }
+
+            .content-section {
+
+                padding: 28px;
+
+            }
+
+            .content-nav {
+
+                padding: 25px;
+
+            }
+
+            .content-nav ul {
+
+                justify-content: center;
+
+            }
+
+            .action-box {
+
+                padding: 28px;
+
+            }
+
+            .go-top {
+
+                width: 52px;
+
+                height: 52px;
+
+                right: 18px;
+
+                bottom: 18px;
+
+                font-size: 1.2rem;
+
+            }
+
+        }
+
+
+
+        @media(max-width:500px) {
+
+            .hero h1 {
+
+                font-size: 1.9rem;
+
+            }
+
+            .content-section h2 {
+
+                font-size: 1.5rem;
+
+            }
+
+            .content-nav h2 {
+
+                font-size: 1.5rem;
+
+            }
+
+            .content-text p {
+
+                text-align: left;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <a id="top"></a>
+
+    <header>
+
+        <div class="site-header-inner">
+
+            <a href="home.html" class="site-logo">
+                <img src="images/logo.jpg.jpeg" alt="TEACH Logo">
+            </a>
+
+            <nav class="main-nav">
+
+                <ul>
+
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="ais.html">Action Impact Simulator</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="sitemap.html">Sitemap</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <h1>How Students Can Improve Education</h1>
+
+            <p>
+                Education improves when students actively participate, support one another,
+                and make good use of the opportunities available to them.
+                Every small action helps achieve Sustainable Development Goal 4:
+                Quality Education.
+            </p>
+
+        </section>
+
+        <nav class="content-nav">
+
+            <h2>Contents</h2>
+
+            <ul>
+
+                <li><a href="#study">Study Habits</a></li>
+
+                <li><a href="#teamwork">Peer Learning</a></li>
+
+                <li><a href="#technology">Technology</a></li>
+
+                <li><a href="#feedback">Student Feedback</a></li>
+
+                <li><a href="#action">Take Action</a></li>
+
+            </ul>
+
+        </nav>
+
+        <section id="study" class="content-section">
+
+            <h2>Develop Good Study Habits</h2>
+
+            <div class="content-flex">
+
+                <div class="content-text">
+
+                    <p>
+                        One of the easiest ways students can improve education is by
+                        developing good study habits. Learning regularly instead of
+                        studying only before examinations helps students understand
+                        lessons better and reduces stress.
+                    </p>
+
+                    <p>
+                        Creating a study timetable, taking short breaks and revising
+                        notes every week can improve academic performance. Students
+                        should also ask questions whenever they do not understand a
+                        lesson instead of waiting until exams.
+                    </p>
+
+                    <div class="tips">
+
+                        <h3>Good Study Habits</h3>
+
+                        <ul>
+                            <li>Create a weekly study schedule.</li>
+                            <li>Revise lessons regularly.</li>
+                            <li>Avoid distractions while studying.</li>
+                            <li>Set realistic learning goals.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="content-image">
+                    <img src="images/study.jpg" alt="Student studying with books and laptop">
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section id="teamwork" class="content-section">
+
+            <h2>Support and Learn with Others</h2>
+
+            <div class="content-flex">
+
+                <div class="content-image">
+                    <img src="images/group-study.jpg" alt="Students learning together">
+                </div>
+
+                <div class="content-text">
+
+                    <p>
+                        Education becomes stronger when students help one another.
+                        Working in groups allows everyone to share ideas, solve
+                        problems together and understand difficult topics more easily.
+                    </p>
+
+                    <p>
+                        Helping a classmate with homework, sharing notes or explaining
+                        a lesson benefits both students. It also develops teamwork,
+                        communication and leadership skills that are valuable beyond
+                        the classroom.
+                    </p>
+
+                    <div class="tips">
+
+                        <h3>Ways to Help Others</h3>
+
+                        <ul>
+                            <li>Join study groups.</li>
+                            <li>Share notes after lectures.</li>
+                            <li>Help classmates prepare for exams.</li>
+                            <li>Respect different learning styles.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="technology" class="content-section">
+
+            <h2>Use Technology for Learning</h2>
+
+            <div class="content-flex">
+
+                <div class="content-text">
+
+                    <p>
+                        Technology has changed the way students learn. Online learning
+                        platforms, educational videos, e-books and digital libraries
+                        provide access to knowledge anytime and anywhere.
+                    </p>
+
+                    <p>
+                        Students should use technology responsibly by focusing on
+                        educational resources instead of spending too much time on
+                        distractions. Learning digital skills also prepares students
+                        for future careers.
+                    </p>
+
+                    <div class="tips">
+
+                        <h3>Smart Uses of Technology</h3>
+
+                        <ul>
+                            <li>Watch educational videos.</li>
+                            <li>Use online learning platforms.</li>
+                            <li>Read digital books and journals.</li>
+                            <li>Practice using educational applications.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="content-image">
+
+                    <img src="images/technology.jpg" alt="Student learning using a laptop">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section id="feedback" class="content-section">
+
+            <h2>Provide Constructive Feedback</h2>
+
+            <div class="content-flex">
+
+                <div class="content-image">
+
+                    <img src="images/feedback.jpg" alt="Student giving feedback">
+
+                </div>
+
+                <div class="content-text">
+
+                    <p>
+                        Students should share their opinions respectfully with teachers
+                        and educational institutions. Constructive feedback helps
+                        improve teaching methods, learning materials and classroom
+                        activities.
+                    </p>
+
+                    <p>
+                        Honest suggestions encourage continuous improvement and create
+                        a better learning experience for current and future students.
+                    </p>
+
+                    <div class="tips">
+
+                        <h3>Helpful Feedback</h3>
+
+                        <ul>
+                            <li>Be respectful.</li>
+                            <li>Suggest practical improvements.</li>
+                            <li>Appreciate good teaching practices.</li>
+                            <li>Communicate clearly and honestly.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section id="action" class="content-section">
+
+            <h2>Simple Actions You Can Start Today</h2>
+
+            <div class="action-box">
+
+                <p>
+                    Every student can contribute to achieving SDG 4 by taking small
+                    but meaningful actions every day.
+                </p>
+
+                <ol>
+                    <li>Study for at least one hour every day.</li>
+                    <li>Help one classmate understand a difficult lesson.</li>
+                    <li>Share useful notes and learning resources.</li>
+                    <li>Use educational websites to improve your knowledge.</li>
+                    <li>Give respectful feedback when opportunities are provided.</li>
+                </ol>
+
+                <p>
+                    These simple actions create a positive learning environment and
+                    encourage students to succeed together.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="content-section">
+
+            <h2>Conclusion</h2>
+
+            <p>
+                Quality education is not only the responsibility of teachers,
+                schools or governments. Students also play an important role in
+                creating a positive learning environment. By developing good study
+                habits, helping classmates, using technology responsibly and sharing
+                constructive feedback, every student can make a meaningful
+                contribution.
+            </p>
+
+            <p>
+                Sustainable Development Goal 4 encourages everyone to work together
+                to provide inclusive and quality education. Even small actions taken
+                by students today can create a better future for individuals,
+                communities and society.
+            </p>
+
+        </section>
+
+        <a href="#top" class="go-top" aria-label="Back to Top">
+            ↑
+        </a>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div>
+
+                <h3>TEACH</h3>
+
+                <p>
+                    An SDG 4 (Quality Education) awareness project created for the
+                    Web Design and Development coursework.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>Your Page</h4>
+
+                <ul>
+                    <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+                    <li><a href="validation_ST2.html">Validation</a></li>
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h4>Team</h4>
+
+                <ul>
+                    <li>Student 1 — Template, Home, Gallery</li>
+                    <li>Student 2 — Splash Screen, AIS, Content Page</li>
+                    <li>Student 3 — Feedback, Team</li>
+                    <li>Student 4 — Profile, Sitemap</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 TEACH Project — Web Design &amp; Development Coursework
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

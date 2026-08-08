@@ -1,0 +1,256 @@
+/* =========================================================
+   TEACH — Global Stylesheet (SDG 4: Quality Education)
+   Shared by ALL pages. Implemented by Student 1.
+   DO NOT add page-specific rules here — use embedded <style>
+   or a separate CSS file on each individual page instead.
+   ========================================================= */
+
+/* ---------- 1. CSS Variables (Colour Palette) ---------- */
+:root {
+  --color-primary: #C5192D;       /* SDG 4 official red */
+  --color-primary-dark: #94121F;
+  --color-secondary: #17252A;     /* navy / near-black */
+  --color-secondary-light: #24404A;
+  --color-neutral-light: #F7F7F5;
+  --color-neutral-mid: #E2E2E0;
+  --color-neutral-dark: #3B3B3B;
+  --color-white: #FFFFFF;
+
+  --font-heading: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+
+  --radius: 10px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  --transition: 0.25s ease;
+}
+
+/* ---------- 2. Reset ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-neutral-dark);
+  background-color: var(--color-neutral-light);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+a { text-decoration: none; color: inherit; }
+
+ul { list-style: none; }
+
+/* ---------- 3. Typography ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-secondary);
+  line-height: 1.25;
+}
+
+h1 { font-size: 2.4rem; margin-bottom: 0.6rem; }
+h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+
+p { margin-bottom: 0.8rem; }
+
+/* ---------- 4. Header & Sticky Navigation ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--color-white);
+}
+
+.site-logo img { height: 34px; width: auto; border-radius: 0; }
+
+nav.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+nav.main-nav a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+nav.main-nav a:hover,
+nav.main-nav a:focus {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Active page indicator */
+nav.main-nav a.active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+/* Mobile nav toggle (optional use) */
+.nav-toggle { display: none; }
+
+@media (max-width: 720px) {
+  nav.main-nav ul { width: 100%; justify-content: flex-start; }
+}
+
+/* ---------- 5. Main Content Area ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-title p { color: var(--color-secondary-light); font-size: 1.05rem; }
+
+/* ---------- 6. Cards (used across Home / AIS / Feedback / etc.) ---------- */
+.card {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card .card-body { padding: 1.1rem 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+.card h3 { color: var(--color-primary-dark); }
+
+.card ul.highlights { list-style: disc; padding-left: 1.2rem; margin: 0.6rem 0; font-size: 0.92rem; }
+
+.card ul.highlights li { margin-bottom: 0.2rem; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.6rem;
+  margin: 1.5rem 0;
+}
+
+/* ---------- 7. Buttons & Links ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.3rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.btn:hover, .btn:focus { background-color: var(--color-primary-dark); transform: translateY(-2px); }
+
+.btn.btn-secondary { background-color: var(--color-secondary); }
+.btn.btn-secondary:hover { background-color: var(--color-secondary-light); }
+
+.btn.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.btn.btn-outline:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+/* ---------- 8. Footer ---------- */
+footer {
+  background-color: var(--color-secondary);
+  color: var(--color-neutral-mid);
+  padding: 2.2rem 1.5rem 1.4rem;
+  margin-top: 3rem;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.6rem;
+}
+
+footer h4 { color: var(--color-white); font-size: 1rem; margin-bottom: 0.6rem; }
+
+footer ul li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+
+footer a:hover { color: var(--color-primary); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 1.6rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.82rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- 9. Images (general spacing/borders/shadows) ---------- */
+.styled-img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 0.6rem 0;
+}
+
+/* ---------- 10. "Go to Top" button (used on content pages) ---------- */
+.go-top {
+  position: fixed;
+  bottom: 1.6rem;
+  right: 1.6rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 0.7rem 1rem;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  font-weight: 700;
+  z-index: 90;
+}
+.go-top:hover { background-color: var(--color-primary-dark); }

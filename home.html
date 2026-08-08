@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEACH | Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Global CSS (shared, do not edit here) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ============================================================
+       PAGE-SPECIFIC EMBEDDED CSS (Home Page only).
+       Must not override the Global CSS — only adds Home-only rules.
+       ============================================================ -->
+  <style>
+    /* 1. Hero banner image, unique to the Home Page */
+    .hero { margin-bottom: 2.2rem; }
+
+    .hero-banner {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* 2. Text block under the banner image */
+    .hero-text {
+      text-align: center;
+      background-color: var(--color-secondary);
+      color: var(--color-white);
+      padding: 1.8rem 2rem;
+      border-radius: var(--radius);
+      margin-top: -1.2rem;
+      position: relative;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-text h1 { color: var(--color-white); }
+
+    /* 3. Section separation for the interactive gallery */
+    .gallery-section { margin-top: 3rem; }
+
+    /* 4. Gallery grid: page-specific layout for content-page links */
+    .content-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.3rem;
+      margin-top: 1.2rem;
+    }
+
+    /* 5. Gallery tile hover animation, specific to Home Page tiles */
+    .content-gallery a {
+      position: relative;
+      display: block;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .content-gallery a img {
+      height: 160px;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .content-gallery a:hover img,
+    .content-gallery a:focus img {
+      transform: scale(1.08);
+    }
+    .content-gallery .tile-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(23, 37, 42, 0.82);
+      color: var(--color-white);
+      padding: 0.6rem 0.8rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="site-header-inner">
+      <a href="home.html" class="site-logo">
+        <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html" class="active">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="ais.html">Action Impact Simulator</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <img class="hero-banner" src="images/sdg4-banner.jpg"
+           alt="United Nations Sustainable Development Goal 4: Quality Education — a graduation cap resting on a stack of books">
+      <div class="hero-text">
+        <h1>Quality Education for Everyone</h1>
+        <p>TEACH is a student-led project exploring how simple, everyday actions can help close the education gap — one person, one classroom, one community at a time.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MISSION / GOAL CARDS — at least 3 cards, each with heading,
+         image, description and a short highlights list.
+         ============================================================ -->
+    <section aria-labelledby="mission-heading">
+      <h2 id="mission-heading">Why Quality Education Matters</h2>
+      <div class="card-grid">
+
+        <article class="card">
+          <img src="images/home-card-access.jpg" alt="A student studying alone at a desk by lamplight, surrounded by books">
+          <div class="card-body">
+            <h3>Access Isn't Guaranteed</h3>
+            <p>Even in well-resourced areas, gaps in access to consistent, quality teaching quietly widen over a school year — and they compound fastest for students without support at home.</p>
+            <ul class="highlights">
+              <li>Buddy up with a peer for weekly revision</li>
+              <li>Share notes with someone who missed class</li>
+              <li>Flag struggling classmates to a tutor early</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/home-card-community.jpg" alt="Four students studying together around a library table under a sign reading 'Together we learn, together we grow'">
+          <div class="card-body">
+            <h3>Communities Can Close the Gap</h3>
+            <p>Local, low-cost initiatives — homework clubs, peer tutoring, shared textbook libraries — consistently outperform one-off donations in improving real learning outcomes.</p>
+            <ul class="highlights">
+              <li>Start or join a free tutoring circle</li>
+              <li>Donate used textbooks, not just money</li>
+              <li>Support a local literacy programme</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/home-card-students.jpg" alt="An older student mentoring a younger student with schoolwork, under a sign reading 'Teach today, inspire tomorrow'">
+          <div class="card-body">
+            <h3>Students Can Lead, Too</h3>
+            <p>You don't need to wait until you graduate to make an impact — mentoring a younger student or explaining a topic clearly is one of the most effective (and free) education interventions there is.</p>
+            <ul class="highlights">
+              <li>Mentor a younger student for 1 hour/week</li>
+              <li>Record a short explainer on a tricky topic</li>
+              <li>Advocate for better resources at your college</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INTERACTIVE GALLERY — links to each team member's
+         Content Page. Hover effect via CSS above.
+         ============================================================ -->
+    <section class="gallery-section" aria-labelledby="explore-heading">
+      <h2 id="explore-heading">Explore Our Content Pages</h2>
+      <div class="content-gallery">
+
+        <a href="content_ST1.html">
+          <img src="images/content-st1-thumb.jpg" alt="Audience of students seated at a talk or lecture">
+          <span class="tile-label">Everyday Actions for Education</span>
+        </a>
+
+        <a href="content_ST2.html">
+          <img src="images/content-st2-thumb.jpg" alt="Student studying on a laptop while wearing headphones">
+          <span class="tile-label">Barriers to Learning</span>
+        </a>
+
+        <a href="content_ST3.html">
+          <img src="images/content-st3-thumb.jpg" alt="Volunteers in matching t-shirts packing meal bags for a community programme">
+          <span class="tile-label">Community Programmes</span>
+        </a>
+
+        <a href="content_ST4.html">
+          <img src="images/content-st4-thumb.jpg" alt="A young woman speaking into a microphone in front of a seated audience">
+          <span class="tile-label">Student Voices</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>TEACH</h4>
+        <p>An SDG 4 (Quality Education) awareness &amp; action project.</p>
+      </div>
+      <div>
+        <h4>Your Page</h4>
+        <ul>
+          <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+          <li><a href="validation_ST1.html">Validation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Team</h4>
+        <ul>
+          <li>Student 1 — Template, Home, Gallery</li>
+          <li>Student 2 — Splash Screen, AIS</li>
+          <li>Student 3 — Feedback, Team</li>
+          <li>Student 4 — Profile, Sitemap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 TEACH Project — Web Design &amp; Development Coursework (4COSC011W)
+    </div>
+  </footer>
+
+</body>
+</html>

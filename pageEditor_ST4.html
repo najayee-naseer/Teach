@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TEACH | Page Editor - Student 4</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: #18262b;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+        }
+
+        .site-header-inner {
+            max-width: 1300px;
+            margin: auto;
+            height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+        }
+
+        .site-logo img {
+            height: 46px;
+            transition: .3s;
+        }
+
+        .site-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .main-nav ul {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .main-nav li {
+            list-style: none;
+        }
+
+        .main-nav a {
+            color: #fff;
+            font-weight: 600;
+            padding: 13px 18px;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .main-nav a.active {
+            background: #d81f32;
+        }
+
+        .editor-hero {
+            background: linear-gradient(135deg, #18262b, #253a42);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .editor-hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .editor-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 60px 20px 80px;
+        }
+
+        .editor-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .editor-card h2 {
+            font-family: 'Poppins', sans-serif;
+            color: #18262b;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .editor-card h2::after {
+            content: "";
+            width: 70px;
+            height: 4px;
+            background: #d81f32;
+            display: block;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .editor-card p {
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .editor-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #18262b;
+            margin: 20px 0 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .info-item h3 {
+            margin-top: 0;
+            color: #d81f32;
+            font-size: .95rem;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .info-item p {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .page-box {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 25px;
+            border-top: 5px solid #d81f32;
+            transition: .35s;
+        }
+
+        .page-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, .10);
+        }
+
+        .page-box a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #d81f32;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .page-box a:hover {
+            text-decoration: underline;
+        }
+
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .log-table th,
+        .log-table td {
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e2e2;
+            vertical-align: top;
+        }
+
+        .log-table th {
+            background: #18262b;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .log-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        footer {
+            margin-top: 80px;
+            background: #18262b;
+            color: white;
+        }
+
+        .footer-inner {
+            max-width: 1300px;
+            margin: auto;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        .footer-inner h3,
+        .footer-inner h4 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .footer-inner p {
+            color: #d6d6d6;
+            line-height: 1.8;
+        }
+
+        .footer-inner ul {
+            padding: 0;
+        }
+
+        .footer-inner li {
+            list-style: none;
+            margin-bottom: 14px;
+            color: #d6d6d6;
+        }
+
+        .footer-inner a {
+            color: #d6d6d6;
+            transition: .3s;
+        }
+
+        .footer-inner a:hover {
+            color: white;
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 22px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            color: #c7c7c7;
+        }
+
+        @media(max-width:900px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .editor-hero {
+                padding: 70px 20px;
+            }
+
+            .editor-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .editor-card {
+                padding: 25px;
+            }
+
+            .log-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="site-header-inner">
+
+            <a href="home.html" class="site-logo">
+                <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+            </a>
+
+            <nav class="main-nav">
+
+                <ul>
+
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="ais.html">Action Impact Simulator</a></li>
+                    <li><a href="profile.html">Feedback</a></li>
+                    <li><a href="sitemap.html">Team</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="sitemap.html">Sitemap</a></li>
+                    <li><a href="pageEditor_ST4.html" class="active">Page Editor</a></li>
+                    <li><a href="validation_ST4.html">Validation</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+
+        <section class="editor-hero">
+
+            <h1>Page Editor</h1>
+
+            <p>
+                Student 4 – User Profile and Sitemap Page
+            </p>
+
+        </section>
+
+        <!-- Student Information -->
+
+        <section class="editor-card">
+
+            <h2>Student Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <h3>Name</h3>
+                    <p>Nivethith Arasakumar</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Role</h3>
+                    <p>Student 4</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Pages Developed</h3>
+                    <p>
+                        User Profile, Sitemap Page, Content Page (ST3)
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Pages Developed -->
+
+        <section class="editor-card">
+
+            <h2>Pages Developed</h2>
+
+            <div class="page-grid">
+
+                <article class="page-box">
+                    <h3>User Profile</h3>
+                    <p>
+                        Built a scrollable programme directory, a ratings and reviews
+                        summary section, and a JavaScript-validated feedback form with
+                        a live character counter and submission confirmation.
+                    </p>
+                    <a href="profile.html">View Feedback Page →</a>
+                </article>
+
+                <article class="page-box">
+                    <h3>Sitemap Page</h3>
+                    <p>
+                        Built the Sitemap Page with keyboard-accessible thumbnails that
+                        reveal an expandable details panel on hover or focus, showing
+                        each member's role and contribution.
+                    </p>
+                    <a href="sitemap.html">View Sitemap Page →</a>
+                </article>
+
+                <article class="page-box">
+                    <h3>Content Page</h3>
+                    <p>
+                        Created "Barriers to Quality Education," a content
+                        page using internal anchor navigation to move between sections
+                        on tutoring, resource-sharing, digital access and mentorship.
+                    </p>
+                    <a href="content_ST4.html">View Content Page →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Technical Description -->
+
+        <section class="editor-card">
+
+            <h2>Technical Description</h2>
+
+            <h3>HTML</h3>
+            <p>
+                The Feedback page reuses the shared header, main and footer structure,
+                with three <code>&lt;section&gt;</code> elements separating the
+                programme directory, the reviews summary, and the feedback form. The
+                form is grouped using <code>&lt;fieldset&gt;</code> and
+                <code>&lt;legend&gt;</code> into "Personal Details" and "Feedback
+                Details", and includes a text input, an email input, a tel input, two
+                textareas, a select dropdown, a date input and a datetime-local input.
+                The Team page uses four <code>&lt;div class="team-member"&gt;</code>
+                blocks, each keyboard-focusable via <code>tabindex="0"</code> with an
+                <code>aria-label</code> describing the interaction.
+            </p>
+
+            <h3>CSS</h3>
+            <p>
+                The programme directory uses a horizontally scrolling flex row
+                (<code>overflow-x: auto</code> with <code>scroll-snap-type</code>) so
+                it reads as genuinely scrollable rather than wrapping into a grid. The
+                Team page's expandable details panel uses a CSS grid
+                <code>grid-template-rows: 0fr → 1fr</code> transition instead of a
+                fixed <code>max-height</code>, so the panel always expands to fit its
+                full content with nothing clipped, regardless of bio length.
+            </p>
+
+            <h3>JavaScript</h3>
+            <p>
+                The Feedback form's message box has a live character counter updated
+                on the <code>input</code> event. On submit, JavaScript checks every
+                required field against a validation rule, toggles a
+                <code>.has-error</code> class to show or hide field-specific error
+                text, and — once every field passes — displays a "Thank you for your
+                feedback" confirmation message and resets the form. No native browser
+                validation bubbles are relied on; all feedback is rendered by
+                JavaScript directly in the page.
+            </p>
+
+        </section>
+
+        <!-- Student 4 Contribution Overview -->
+
+        <section class="editor-card">
+
+            <h2>Student 4 Contribution Overview</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <h3>Name</h3>
+                    <p>Nivethith Arasakumar</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Role</h3>
+                    <p>Student 4 — User Profile Page, Sitemap Page, and Content Page</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Completed Tasks</h3>
+                    <p>Profile builder, interactive sitemap, and a content page on barriers to quality education.</p>
+                </div>
+
+            </div>
+
+            <h3>Key Work</h3>
+            <p>
+                Student 4 developed the <a href="profile.html">User Profile</a> page using JavaScript prompts, a progress bar, and step-based profile building. The <a href="sitemap.html">Sitemap</a> page was implemented as an accessible SVG diagram with clickable nodes and visible keyboard focus states. A separate <a href="content_ST4.html">content page</a> was also created to explain barriers to quality education with internal navigation and a go-to-top button.
+            </p>
+
+            <h3>Accessibility and Compliance</h3>
+            <p>
+                The work used semantic HTML, descriptive alt text, keyboard-friendly navigation, and clear focus styles. The pages also followed the project’s JANET-style requirements by keeping the content educational, avoiding data collection beyond local browser prompts, and using original or properly referenced assets.
+            </p>
+
+        </section>
+
+        <!-- Challenges -->
+
+        <section class="editor-card">
+
+            <h2>Challenges and Solutions</h2>
+
+            <div class="page-grid">
+
+                <article class="page-box">
+                    <h3>Making Form Validation Feel Responsive</h3>
+                    <p>
+                        Getting the character counter to update instantly on every
+                        keystroke while also toggling error states correctly was
+                        tricky at first — early on the counter would lag or the
+                        error class would get stuck on after the field was fixed.
+                        This was solved by listening for the <code>input</code>
+                        event rather than <code>change</code>, and re-running the
+                        validation check on every keystroke so the error class is
+                        added and removed in real time instead of only on submit.
+                    </p>
+                </article>
+
+                <article class="page-box">
+                    <h3>Making the Expand Panel Keyboard-Accessible</h3>
+                    <p>
+                        The Team page's expandable bio panel initially only opened
+                        on mouse hover, which meant keyboard users tabbing through
+                        the page couldn't reach the content at all. This was solved
+                        by also triggering the panel on focus, not just hover, so
+                        the same grid-row transition runs whether someone clicks,
+                        taps, or tabs to a team member's card.
+                    </p>
+                </article>
+
+                <article class="page-box">
+                    <h3>Keeping Pages Consistent</h3>
+                    <p>
+                        With the Feedback, Team and Content pages all being built
+                        separately from the rest of the site, colours, spacing and
+                        heading styles could easily have drifted from everyone
+                        else's pages. This was solved by linking the shared
+                        style.css built by Student 1 on every page and only adding
+                        page-specific rules in a local &lt;style&gt; block, rather
+                        than overriding any of the shared classes.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Group Meetings and Contribution Log -->
+
+        <section class="editor-card">
+
+            <h2>Group Meetings and Contribution Log</h2>
+
+            <p>
+                The team communicated primarily through group chat and met
+                periodically between 5 June 2026 and 30 June 2026 to divide up
+                pages, agree on file naming, and review progress before merging
+                everyone's work into the final site.
+            </p>
+
+            <table class="log-table">
+
+                <tr>
+                    <th>Date</th>
+                    <th>Attendees</th>
+                    <th>Discussion / Decisions</th>
+                    <th>Actions Assigned</th>
+                </tr>
+
+                <tr>
+                    <td>5 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Kick-off meeting. Agreed the project theme (SDG 4: Quality
+                        Education), team name (TEACH), and split of pages: Najayee
+                        — template, Home, Gallery; Aakif — Splash, Action Impact
+                        Simulator, Content Page; Ashri — Feedback, Team; Nivedith —
+                        Profile, Sitemap.</td>
+                    <td>Najayee to build shared template and stylesheet first so
+                        everyone else could build on top of it.</td>
+                </tr>
+
+                <tr>
+                    <td>12 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Reviewed the shared template and stylesheet. Agreed on
+                        file naming conventions (content_STx.html, pageEditor_STx.html,
+                        validation_STx.html) and image folder structure.</td>
+                    <td>Everyone to begin building their assigned pages using the
+                        shared template.</td>
+                </tr>
+
+                <tr>
+                    <td>19 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Progress check-in. Reviewed early drafts of each page and
+                        flagged inconsistent image naming and a few broken nav
+                        links between pages.</td>
+                    <td>Each student to fix their own broken links; Najayee to
+                        re-check the merged site once fixes were in.</td>
+                </tr>
+
+                <tr>
+                    <td>26 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Final content review. Agreed on remaining gaps (validation
+                        pages and page editors) and confirmed everyone would run
+                        their pages through the W3C validator.</td>
+                    <td>Each student to complete their own validation and page
+                        editor pages before submission.</td>
+                </tr>
+
+                <tr>
+                    <td>30 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Final merge and submission check. Confirmed all pages,
+                        images and links resolved correctly across the combined
+                        site.</td>
+                    <td>Najayee to package and submit the final zip.</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- References -->
+
+        <section class="editor-card">
+
+            <h2>References</h2>
+
+            <ul>
+                <li>Google Fonts – https://fonts.google.com/</li>
+                <li>MDN Web Docs – https://developer.mozilla.org/</li>
+                <li>W3Schools – https://www.w3schools.com/</li>
+                <li>Pexels – https://www.pexels.com/</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div>
+                <h3>TEACH</h3>
+                <p>
+                    An SDG 4 (Quality Education) awareness project created for the
+                    Web Design and Development coursework.
+                </p>
+            </div>
+
+            <div>
+                <h4>Your Page</h4>
+                <ul>
+                    <li><a href="validation_ST4.html">Validation</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Team</h4>
+                <ul>
+                    <li>Student 1 — Template, Home, Gallery</li>
+                    <li>Student 2 — Splash Screen, AIS, Content Page</li>
+                    <li>Student 4 — Feedback, Team</li>
+                    <li>Student 4 — Profile, Sitemap</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 TEACH Project — Web Design &amp; Development Coursework
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

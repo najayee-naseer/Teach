@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TEACH | Page Editor - Student 1</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================
+   PAGE EDITOR
+========================================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: #18262b;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+        }
+
+        .site-header-inner {
+            max-width: 1300px;
+            margin: auto;
+            height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+        }
+
+        .site-logo img {
+            height: 46px;
+            transition: .3s;
+        }
+
+        .site-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .main-nav ul {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .main-nav li {
+            list-style: none;
+        }
+
+        .main-nav a {
+            color: #fff;
+            font-weight: 600;
+            padding: 13px 18px;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .main-nav a.active {
+            background: #d81f32;
+        }
+
+        .editor-hero {
+            background: linear-gradient(135deg, #18262b, #253a42);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .editor-hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .editor-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 60px 20px 80px;
+        }
+
+        .editor-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .editor-card h2 {
+            font-family: 'Poppins', sans-serif;
+            color: #18262b;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .editor-card h2::after {
+            content: "";
+            width: 70px;
+            height: 4px;
+            background: #d81f32;
+            display: block;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .editor-card p {
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .editor-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #18262b;
+            margin: 20px 0 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .info-item h3 {
+            margin-top: 0;
+            color: #d81f32;
+            font-size: .95rem;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .info-item p {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .page-box {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 25px;
+            border-top: 5px solid #d81f32;
+            transition: .35s;
+        }
+
+        .page-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, .10);
+        }
+
+        .page-box a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #d81f32;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .page-box a:hover {
+            text-decoration: underline;
+        }
+
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .log-table th,
+        .log-table td {
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e2e2;
+            vertical-align: top;
+        }
+
+        .log-table th {
+            background: #18262b;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .log-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        footer {
+            margin-top: 80px;
+            background: #18262b;
+            color: white;
+        }
+
+        .footer-inner {
+            max-width: 1300px;
+            margin: auto;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        .footer-inner h3,
+        .footer-inner h4 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .footer-inner p {
+            color: #d6d6d6;
+            line-height: 1.8;
+        }
+
+        .footer-inner ul {
+            padding: 0;
+        }
+
+        .footer-inner li {
+            list-style: none;
+            margin-bottom: 14px;
+            color: #d6d6d6;
+        }
+
+        .footer-inner a {
+            color: #d6d6d6;
+            transition: .3s;
+        }
+
+        .footer-inner a:hover {
+            color: white;
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 22px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            color: #c7c7c7;
+        }
+
+        @media(max-width:900px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .editor-hero {
+                padding: 70px 20px;
+            }
+
+            .editor-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .editor-card {
+                padding: 25px;
+            }
+
+            .log-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="site-header-inner">
+
+            <a href="home.html" class="site-logo">
+                <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+            </a>
+
+            <nav class="main-nav">
+
+                <ul>
+
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="ais.html">Action Impact Simulator</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="sitemap.html">Sitemap</a></li>
+                    <li><a href="pageEditor_ST1.html" class="active">Page Editor</a></li>
+                    <li><a href="validation_ST1.html">Validation</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+
+        <section class="editor-hero">
+
+            <h1>Page Editor</h1>
+
+            <p>
+                Student 1 – Template, Home Page and Gallery Page
+            </p>
+
+        </section>
+
+        <!-- Student Information -->
+
+        <section class="editor-card">
+
+            <h2>Student Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <h3>Name</h3>
+                    <p>Najayee</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Role</h3>
+                    <p>Student 1 &amp; Team Leader</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Pages Developed</h3>
+                    <p>
+                        Shared Template, Home Page, Gallery Page, Content Page (ST1)
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Pages Developed -->
+
+        <section class="editor-card">
+
+            <h2>Pages Developed</h2>
+
+            <div class="page-grid">
+
+                <article class="page-box">
+                    <h3>Shared Template</h3>
+                    <p>
+                        Built the shared template that every team member's page is
+                        based on, including the header, navigation and footer
+                        structure, and the single global stylesheet linked from every
+                        page on the site.
+                    </p>
+                    <a href="template_TO_SHARE.html">View Template →</a>
+                </article>
+
+                <article class="page-box">
+                    <h3>Home Page</h3>
+                    <p>
+                        Designed the Home Page with a hero banner introducing the
+                        TEACH project and SDG 4, plus content cards linking out to
+                        the rest of the site.
+                    </p>
+                    <a href="home.html">View Home Page →</a>
+                </article>
+
+                <article class="page-box">
+                    <h3>Gallery Page</h3>
+                    <p>
+                        Built the Gallery Page with JavaScript-driven interactions
+                        via event listeners for browsing images.
+                    </p>
+                    <a href="gallery.html">View Gallery Page →</a>
+                </article>
+
+                <article class="page-box">
+                    <h3>Content Page</h3>
+                    <p>
+                        Created "Everyday Actions for Quality Education," a content
+                        page using internal anchor navigation to move between
+                        sections.
+                    </p>
+                    <a href="content_ST1.html">View Content Page →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Technical Description -->
+
+        <section class="editor-card">
+
+            <h2>Technical Description</h2>
+
+            <h3>HTML</h3>
+            <p>
+                Semantic HTML5 elements such as header, nav, main, section, article
+                and footer were used across the shared template, Home Page, Gallery
+                Page and Content Page. This gave every teammate's page the same
+                structural skeleton to build from, and made the site easier to
+                navigate for both users and assistive technology. Headings were
+                nested in a logical order and every image was given descriptive
+                alt text.
+            </p>
+
+            <h3>CSS</h3>
+            <p>
+                A single shared stylesheet (style.css) was built so every page on
+                the site — regardless of which student built it — looks consistent.
+                It uses an SDG 4 red-and-navy colour palette, Flexbox and Grid for
+                layout, and media queries to keep the header, cards and gallery
+                responsive across screen sizes. Centralising the CSS in one file
+                also meant teammates only had to add page-specific styles inside
+                their own files instead of duplicating shared rules.
+            </p>
+
+            <h3>JavaScript</h3>
+            <p>
+                The Gallery Page uses JavaScript event listeners to handle image
+                interactions — for example switching or highlighting the selected
+                gallery item on click — updating the DOM directly rather than
+                reloading the page, which keeps the browsing experience smooth.
+            </p>
+
+        </section>
+
+        <!-- Challenges -->
+
+        <section class="editor-card">
+
+            <h2>Challenges and Solutions</h2>
+
+            <div class="page-grid">
+
+                <article class="page-box">
+                    <h3>Keeping a Consistent Design Across Four Students</h3>
+                    <p>
+                        With four people building different pages independently, it
+                        was easy for fonts, colours, spacing and header/footer
+                        markup to drift apart. This was solved by creating one
+                        shared template file and one shared stylesheet that every
+                        page had to link to, with clear instructions in the
+                        README not to edit style.css directly and to use an
+                        embedded &lt;style&gt; block for page-specific styling instead.
+                    </p>
+                </article>
+
+                <article class="page-box">
+                    <h3>Merging Everyone's Files Without Breaking Links</h3>
+                    <p>
+                        Combining four separate submissions into one site meant
+                        image filenames, navigation links and page names had to
+                        match exactly, or pages would fail to load. This was solved
+                        by agreeing on fixed filenames up front (home.html,
+                        content_ST1.html, pageEditor_ST1.html, etc.), then checking
+                        every internal link and image path after merging so nothing
+                        pointed to a file that didn't exist.
+                    </p>
+                </article>
+
+                <article class="page-box">
+                    <h3>Coordinating the Team</h3>
+                    <p>
+                        As team leader, keeping four people aligned on deadlines and
+                        file structure while everyone worked separately was a
+                        challenge. Regular check-ins and a shared naming convention
+                        for files and folders kept everyone's work compatible, and
+                        collecting finished files early made it possible to catch
+                        naming or linking issues before the final submission.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Group Meetings and Contribution Log -->
+
+        <section class="editor-card">
+
+            <h2>Group Meetings and Contribution Log</h2>
+
+            <p>
+                The team communicated primarily through group chat and met
+                periodically between 5 June 2026 and 30 June 2026 to divide up
+                pages, agree on file naming, and review progress before merging
+                everyone's work into the final site.
+            </p>
+
+            <table class="log-table">
+
+                <tr>
+                    <th>Date</th>
+                    <th>Attendees</th>
+                    <th>Discussion / Decisions</th>
+                    <th>Actions Assigned</th>
+                </tr>
+
+                <tr>
+                    <td>5 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Kick-off meeting. Agreed the project theme (SDG 4: Quality
+                        Education), team name (TEACH), and split of pages: Najayee
+                        — template, Home, Gallery; Aakif — Splash, Action Impact
+                        Simulator, Content Page; Ashri — Feedback, Team; Nivedith —
+                        Profile, Sitemap.</td>
+                    <td>Najayee to build shared template and stylesheet first so
+                        everyone else could build on top of it.</td>
+                </tr>
+
+                <tr>
+                    <td>12 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Reviewed the shared template and stylesheet. Agreed on
+                        file naming conventions (content_STx.html, pageEditor_STx.html,
+                        validation_STx.html) and image folder structure.</td>
+                    <td>Everyone to begin building their assigned pages using the
+                        shared template.</td>
+                </tr>
+
+                <tr>
+                    <td>19 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Progress check-in. Reviewed early drafts of each page and
+                        flagged inconsistent image naming and a few broken nav
+                        links between pages.</td>
+                    <td>Each student to fix their own broken links; Najayee to
+                        re-check the merged site once fixes were in.</td>
+                </tr>
+
+                <tr>
+                    <td>26 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Final content review. Agreed on remaining gaps (validation
+                        pages and page editors) and confirmed everyone would run
+                        their pages through the W3C validator.</td>
+                    <td>Each student to complete their own validation and page
+                        editor pages before submission.</td>
+                </tr>
+
+                <tr>
+                    <td>30 June 2026</td>
+                    <td>Najayee, Aakif, Ashri, Nivedith</td>
+                    <td>Final merge and submission check. Confirmed all pages,
+                        images and links resolved correctly across the combined
+                        site.</td>
+                    <td>Najayee to package and submit the final zip.</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- References -->
+
+        <section class="editor-card">
+
+            <h2>References</h2>
+
+            <ul>
+                <li>Google Fonts – https://fonts.google.com/</li>
+                <li>MDN Web Docs – https://developer.mozilla.org/</li>
+                <li>W3Schools – https://www.w3schools.com/</li>
+                <li>Pexels – https://www.pexels.com/</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div>
+                <h3>TEACH</h3>
+                <p>
+                    An SDG 4 (Quality Education) awareness project created for the
+                    Web Design and Development coursework.
+                </p>
+            </div>
+
+            <div>
+                <h4>Your Page</h4>
+                <ul>
+                    <li><a href="validation_ST1.html">Validation</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Team</h4>
+                <ul>
+                    <li>Student 1 — Template, Home, Gallery</li>
+                    <li>Student 2 — Splash Screen, AIS, Content Page</li>
+                    <li>Student 3 — Feedback, Team</li>
+                    <li>Student 4 — Profile, Sitemap</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 TEACH Project — Web Design &amp; Development Coursework
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

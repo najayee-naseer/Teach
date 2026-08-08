@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEACH | Everyday Actions for Education</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ============================================================
+       PAGE-SPECIFIC EMBEDDED CSS (Content Page — Student 1 only).
+       ============================================================ -->
+  <style>
+    /* 1. In-page section navigation list */
+    .content-nav {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-neutral-mid);
+      border-radius: var(--radius);
+      padding: 1rem 1.3rem;
+      margin-bottom: 2rem;
+    }
+    .content-nav h2 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--color-secondary); }
+    .content-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .content-nav a {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      background-color: var(--color-neutral-light);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .content-nav a:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+    /* 2. Section spacing + top border accent */
+    .content-section {
+      padding: 1.6rem 0;
+      border-top: 1px solid var(--color-neutral-mid);
+      scroll-margin-top: 90px; /* keeps sticky header from covering the heading when jumped to */
+    }
+    .content-section:first-of-type { border-top: none; }
+
+    /* 3. Two-column text + image layout on wider screens */
+    .content-flex {
+      display: flex;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .content-flex > .content-text { flex: 1 1 300px; }
+    .content-flex > img { flex: 1 1 260px; max-width: 340px; }
+
+    /* 4. Reverse image/text order on alternating sections for visual rhythm */
+    .content-flex.reverse { flex-direction: row-reverse; }
+
+    /* 5. Highlight box for the "get started" checklist */
+    .checklist-box {
+      background-color: var(--color-neutral-light);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      margin-top: 1rem;
+    }
+    .checklist-box li { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <a id="top"></a>
+
+  <header>
+    <div class="site-header-inner">
+      <a href="home.html" class="site-logo">
+        <img src="images/logo.png" alt="TEACH — Quality Education project logo">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="ais.html">Action Impact Simulator</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Everyday Actions for Quality Education</h1>
+      <p>Small, realistic things any student can do to help close the education gap — starting this week.</p>
+    </div>
+
+    <!-- ============================================================
+         INTERNAL NAVIGATION MENU (jumps to sections below)
+         ============================================================ -->
+    <nav class="content-nav" aria-label="Page sections">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#peer-support">Study &amp; Peer Support</a></li>
+        <li><a href="#sharing-resources">Sharing What You Have</a></li>
+        <li><a href="#digital-access">Digital Literacy</a></li>
+        <li><a href="#advocacy">Speaking Up</a></li>
+        <li><a href="#get-started">Get Started This Week</a></li>
+      </ul>
+    </nav>
+
+    <!-- ============================================================
+         SECTION: Introduction
+         ============================================================ -->
+    <section id="introduction" class="content-section">
+      <h2>Why This Page Exists</h2>
+      <p>Most conversations about education inequality focus on governments, funding, and policy — all genuinely important, but also mostly out of a single student's hands. This page takes a different angle: what can one person, with no budget and no authority, actually do this term?</p>
+      <p>The answer, it turns out, is more than most people expect. The five actions below aren't hypothetical — they're things students at our own college have already tried, in some form, without needing permission from anyone.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Peer Support
+         ============================================================ -->
+    <section id="peer-support" class="content-section">
+      <h2>Study &amp; Peer Support</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>The single most repeatable action on this list is also the simplest: explaining something you understand to someone who doesn't yet. Peer explanation forces the explainer to organise their own understanding, and it gives the listener a version of the material free of jargon and without the pressure of a formal lesson.</p>
+          <p>This doesn't require a rota or a club. A five-minute recap after class, a shared voice note before an exam, or just sitting with someone while they attempt a past paper all count.</p>
+        </div>
+        <img class="styled-img" src="images/gallery-3.jpg" alt="A volunteer helping a student work through homework at a desk">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Sharing Resources
+         ============================================================ -->
+    <section id="sharing-resources" class="content-section">
+      <h2>Sharing What You Have</h2>
+      <div class="content-flex reverse">
+        <div class="content-text">
+          <p>Textbooks, calculators, revision guides, even a spare desk lamp — these are expensive enough that not everyone in a class has all of them, and cheap enough second-hand that passing them on barely costs the giver anything.</p>
+          <p>A shared shelf, a group chat for "does anyone have a spare copy of...", or simply offering your notes from last term are all low-effort ways to remove a real barrier for someone else.</p>
+        </div>
+        <img class="styled-img" src="images/gallery-2.jpg" alt="A shelf of donated textbooks organised by subject">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Digital Literacy
+         ============================================================ -->
+    <section id="digital-access" class="content-section">
+      <h2>Digital Literacy</h2>
+      <div class="content-flex">
+        <div class="content-text">
+          <p>Not every student arrives at college equally comfortable with the tools coursework now assumes — formatting a document, searching a library database, or even just organising files across devices. These gaps are rarely about ability; they're about exposure.</p>
+          <p>Spending twenty minutes showing a classmate how to use a tool you already take for granted can save them hours of frustration later, and it costs you almost nothing.</p>
+        </div>
+        <img class="styled-img" src="images/gallery-4.jpg" alt="Students learning basic computer skills together on laptops">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Advocacy
+         ============================================================ -->
+    <section id="advocacy" class="content-section">
+      <h2>Speaking Up</h2>
+      <div class="content-flex reverse">
+        <div class="content-text">
+          <p>Not every problem can be solved peer-to-peer. Broken equipment, unclear course materials, or a lack of quiet study space are issues worth raising with student reps, lecturers, or the students' union — but only if someone actually raises them.</p>
+          <p>Advocacy doesn't have to be a campaign. Often it's a two-line email, or a comment in a course feedback form that names a specific, fixable problem instead of a vague complaint.</p>
+        </div>
+        <img class="styled-img" src="images/home-card-access.jpg" alt="A student studying alone at a desk by lamplight, surrounded by books">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: Get Started
+         ============================================================ -->
+    <section id="get-started" class="content-section">
+      <h2>Three Things You Can Do This Week</h2>
+      <p>If none of the above feels concrete enough yet, start with whichever of these fits your week:</p>
+      <div class="checklist-box">
+        <ul>
+          <li><strong>Offer</strong> to explain one topic from this week's class to someone who missed it.</li>
+          <li><strong>Message</strong> your course group chat asking if anyone needs a spare textbook or notes.</li>
+          <li><strong>Note down</strong> one specific, fixable issue with your course materials and send it to your student rep.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- "Go to Top" button — HTML/CSS only, always visible, links to #top -->
+  <a href="#top" class="go-top" aria-label="Go to top of page">&uarr; Top</a>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>TEACH</h4>
+        <p>An SDG 4 (Quality Education) awareness &amp; action project.</p>
+      </div>
+      <div>
+        <h4>Your Page</h4>
+        <ul>
+          <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+          <li><a href="validation_ST1.html">Validation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Team</h4>
+        <ul>
+          <li>Student 1 — Template, Home, Gallery</li>
+          <li>Student 2 — Splash Screen, AIS</li>
+          <li>Student 3 — Feedback, Team</li>
+          <li>Student 4 — Profile, Sitemap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 TEACH Project — Web Design &amp; Development Coursework (4COSC011W)
+    </div>
+  </footer>
+
+</body>
+</html>
